@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../bootstrap.css">
+     <style>
+      /* Prevent unwanted horizontal scroll */
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      /* Remove Bootstrap's extra gutter causing overflow */
+      .row {
+        --bs-gutter-x: 0 !important;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        font-family: "Poppins", sans-serif;
+        margin: 0px;
+        padding: 0px;
+      }
+      .line {
+        background-color: #3e64ff;
+        height: 15px;
+      }
+
+      /* Header Section */
+      .second_bar {
+        background: #f9f9f6;
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .second_bar h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #113f67;
+        margin-bottom: 0.4rem;
+      }
+
+      .second_bar h3 {
+        font-size: 25px;
+        color: #3e64ff;
+        margin-bottom: 0.2rem;
+        letter-spacing: 1px;
+      }
+
+      .second_bar p {
+        font-size: 20px;
+        color: #555555;
+      }
+
+      .kulogo img,
+      .englogo img {
+        width: 120px;
+        height: 120px;
+        padding: 5px;
+      }
+
+      .navbar {
+        margin-top: 10px;
+        color: #ffffff;
+        background-color: #3e64ff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-weight: 500;
+      }
+
+      .navbar-nav .nav-link {
+        color: #ffffff;
+        margin-right: 15px;
+        transition: 0.1s ease;
+        font-size: 18px;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        transform: scale(1.05);
+        border-radius: 5px;
+      }
+
+      .dropdown-menu {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        background-color: #3e64ff;
+        color: #ffffff;
+      }
+
+      .dropdown-item:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        font-size: 20px;
+        border-radius: 10px;
+        transition: all 0.2s ease-in-out;
+        border-radius: 50px;
+      }
+      a.dropdown-item{
+        color: #ffffff;
+        font-size: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+      }
+     
+      /* Show dropdown on hover */
+      .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; /* aligns the dropdown neatly */
+      }
+
+      /* Optional: smooth transition for better UX */
+      .dropdown-menu {
+        transition: all 0.3s ease;
+      }
+      .seventh_bar{
+        align-items: center;
+        background-color: black;
+        color: white;
+
+       
+      }
+      .seventh_bar h4{
+        font-size: 15px;
+        padding: 20px 50px;
+        margin-left: 100px;
+      }
+       .seventh_bar{
+        flex-direction: column;
+      }
+      .third_bar{
+        padding: 50px 100px;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.1);
+        margin-top: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background-color: #ffffff;
+      }
+      .third_bar h2{
+        text-align: center;
+        margin-bottom: 40px;
+       color: black;
+      }
+      .third_bar p{
+        font-size: 20px;
+      }
+       @media (max-width: 768px) {
+        .second_bar {
+          flex-direction: column;
+        }
+        .third_bar{
+          flex-direction: column;
+        }
+    }
+    /* Footer */
+      .footer {
+        background-color: #111;
+        color: #fff;
+        padding: 15px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+      </style>
+</head>
+<body>
+    <div class="line"></div>
+    <!-- Header Section -->
+    <div class="container-fluid second_bar">
+      <div class="row align-items-center w-100">
+        <div class="col-md-2 kulogo mb-3 mb-md-0">
+          <img src="../imgs/ku-logo.png" alt="ku_logo" />
+        </div>
+
+        <div class="col-md-8 text-center">
+          <h2>KU College of Engineering and Technology</h2>
+          <h3>KAKATIYA UNIVERSITY</h3>
+          <p>Warangal - 506009</p>
+        </div>
+        <div class="col-md-2 englogo">
+          <img src="../imgs/engin logo.png" alt="engineering_logo" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Bar -->
+    <div class="first_bar"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/"
+                ><i class="fa-solid fa-house"></i> Home</a
+              >
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Students</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/studentLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/studentRegistation">Sign Up</a></li>
+                <li><a class="dropdown-item" href="/studentAchievments">Students Achievment</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Projects</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/miniProject">Mini Projects</a></li>
+                <li><a class="dropdown-item" href="/majorProject">Major Projects</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Faculty & Staff</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/facultyLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/facultyRegistation">Sign Up</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container third_bar">
+        <div class="row">
+            <h2>KU COLLEGE OF ENGINEERING & TECHNOLOGY</h2>
+            <p>KU College of Engineering & Technology (KUCE&T), Kakatiya University Campus, located at Warangal, Telangana State, India. It was established in the year 2009 with the mission and vision to inculcate a competitive spirit and disseminate knowledge to students. It has been accredited with an ‘A+’ Grade by NAAC. The University has a sprawling campus of 650 acres with excellent infrastructure for academic activities, sports, and extra-curricular activities. Facilities include modern computer labs, air-conditioned seminar halls, well-ventilated classrooms, well-equipped laboratories, and a well-stocked library.</p>
+            <p>From its inception, the College has attracted high-ranking students from EAMCET and ECET at the state level. With continuous efforts by the administration, faculty, and students, the College has demonstrated academic excellence, leading to a progressive intake of higher-ranked students. Additionally, four batches of students have successfully graduated and secured placements, with 20% to 40% of students regularly pursuing higher education at foreign universities.</p>
+            <p>Beyond academics, the University emphasizes value-added programs and personality development courses. Students regularly visit premier institutes such as DLRL, DRDL, RCI, CDAC, and ECIL for academic projects. The College has hosted campus drives for TCS, Army Recruitment, Aurobindo Pharma, Value Labs, and Teradata. AMCAD tests and TASK programs are conducted regularly to enhance placement opportunities. Students have consistently achieved high ranks in competitive exams like GATE, CAT, PGECET, TSPSC, and others.</p>
+            <p>The College has signed academic MoUs with the Centre for Development of Advanced Computing (C-DAC), Hyderabad, Govt. of India, and the University of Malaysia. Additionally, it successfully organized the International Conference on Photonics, VLSI, and Signal Processing (IC-PVS), with proceedings published by Elsevier Procedia. The Department of Mechanical Engineering co-organized the International Conference on Vibration Problems (ICOVP-2015), with proceedings published in the Journal of Physics (JoP) by the Institute of Physics (IoP), UK.</p>
+           <p> The College also organizes student workshops on Defence Electronics, HADOOP, and the KLEIO student fest. Regular student activities include NSS, NCC, Fresher’s Day, Annual Day, and expert guest lectures. Admissions are open to foreign students for Master’s and Ph.D. engineering programs. The College has achieved a AAA rating, as published in Career 360 magazines.</p>
+        </div>
+    </div>
+   
+    <div class="footer">
+      <p>© 2025 KU College of Engineering and Technology | Developed by <b>MIKKILI PAULSUMANTH</b></p>
+    </div>
+    <script src="../bootstrap.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student_Achievment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../bootstrap.css">
+     <style>
+      /* Prevent unwanted horizontal scroll */
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      /* Remove Bootstrap's extra gutter causing overflow */
+      .row {
+        --bs-gutter-x: 0 !important;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        font-family: "Poppins", sans-serif;
+        margin: 0px;
+        padding: 0px;
+      }
+      .line {
+        background-color: #3e64ff;
+        height: 15px;
+      }
+
+      /* Header Section */
+      .second_bar {
+        background: #f9f9f6;
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .second_bar h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #113f67;
+        margin-bottom: 0.4rem;
+      }
+
+      .second_bar h3 {
+        font-size: 25px;
+        color: #3e64ff;
+        margin-bottom: 0.2rem;
+        letter-spacing: 1px;
+      }
+
+      .second_bar p {
+        font-size: 20px;
+        color: #555555;
+      }
+
+      .kulogo img,
+      .englogo img {
+        width: 120px;
+        height: 120px;
+        padding: 5px;
+      }
+
+      .navbar {
+        margin-top: 10px;
+        color: #ffffff;
+        background-color: #3e64ff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-weight: 500;
+      }
+
+      .navbar-nav .nav-link {
+        color: #ffffff;
+        margin-right: 15px;
+        transition: 0.1s ease;
+        font-size: 18px;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        transform: scale(1.05);
+        border-radius: 5px;
+      }
+
+      .dropdown-menu {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        background-color: #3e64ff;
+        color: #ffffff;
+      }
+
+      .dropdown-item:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        font-size: 20px;
+        border-radius: 10px;
+        transition: all 0.2s ease-in-out;
+        border-radius: 50px;
+      }
+      a.dropdown-item{
+        color: #ffffff;
+        font-size: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+      }
+     
+      /* Show dropdown on hover */
+      .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; /* aligns the dropdown neatly */
+      }
+
+      /* Optional: smooth transition for better UX */
+      .dropdown-menu {
+        transition: all 0.3s ease;
+      }
+      .seventh_bar{
+        align-items: center;
+        background-color: black;
+        color: white;
+
+       
+      }
+      .seventh_bar h4{
+        font-size: 15px;
+        padding: 20px 50px;
+        margin-left: 100px;
+      }
+       .seventh_bar{
+        flex-direction: column;
+      }
+      .third_bar{
+        padding: 50px 100px;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.1);
+        margin-top: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background-color: #ffffff;
+      }
+      .third_bar h2{
+        text-align: center;
+        margin-bottom: 40px;
+       color: black;
+      }
+      .third_bar p{
+        font-size: 20px;
+      }
+      .sixth_bar{
+        margin-top: 10px;
+      }
+      .sixth_bar h2{
+        padding: 10px 30px;
+        color: black;
+      }
+      .sixth_bar h2 a{
+        text-decoration: none;
+        font-size: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 0px;
+        color: black;
+
+      }
+      .sixth_bar .card{
+        margin:10px  18px;
+      }
+       @media (max-width: 768px) {
+        .second_bar {
+          flex-direction: column;
+        }
+        .third_bar{
+          flex-direction: column;
+        }
+        .sixth_bar{
+            flex-direction: column;
+        }
+    }
+    /* Footer */
+      .footer {
+        background-color: #111;
+        color: #fff;
+        padding: 15px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+      </style>
+</head>
+<body>
+    <div class="line"></div>
+    <!-- Header Section -->
+    <div class="container-fluid second_bar">
+      <div class="row align-items-center w-100">
+        <div class="col-md-2 kulogo mb-3 mb-md-0">
+          <img src="../imgs/ku-logo.png" alt="ku_logo" />
+        </div>
+
+        <div class="col-md-8 text-center">
+          <h2>KU College of Engineering and Technology</h2>
+          <h3>KAKATIYA UNIVERSITY</h3>
+          <p>Warangal - 506009</p>
+        </div>
+        <div class="col-md-2 englogo">
+          <img src="../imgs/engin logo.png" alt="engineering_logo" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Bar -->
+    <div class="first_bar"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/"
+                ><i class="fa-solid fa-house"></i> Home</a
+              >
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Students</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/studentLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/studentRegistation">Sign Up</a></li>
+                <li><a class="dropdown-item" href="/studentAchievments">Students Achievment</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Projects</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="./miniProject">Mini Projects</a></li>
+                <li><a class="dropdown-item" href="./majorProject">Major Projects</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Faculty & Staff</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/facultyLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/facultyRegistation">Sign Up</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+     <div class="container sixth_bar">
+      <div class="row align-items-center w-100">
+        <h2><i class="pe-7s-study animated"></i>Students Achievment</h2>
+
+        <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+   
+   
+    <div class="footer">
+      <p>© 2025 KU College of Engineering and Technology | Developed by <b>MIKKILI PAULSUMANTH</b></p>
+    </div>
+    <script src="../bootstrap.js"></script>
+</body>
+</html>

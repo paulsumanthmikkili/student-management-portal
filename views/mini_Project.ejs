@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>major Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../bootstrap.css" />
+    <style>
+      /* Prevent unwanted horizontal scroll */
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      /* Remove Bootstrap's extra gutter causing overflow */
+      .row {
+        --bs-gutter-x: 0 !important;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        font-family: "Poppins", sans-serif;
+        margin: 0px;
+        padding: 0px;
+      }
+      .line {
+        background-color: #3e64ff;
+        height: 15px;
+      }
+
+      /* Header Section */
+      .second_bar {
+        background: #f9f9f6;
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .second_bar h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #113f67;
+        margin-bottom: 0.4rem;
+      }
+
+      .second_bar h3 {
+        font-size: 25px;
+        color: #3e64ff;
+        margin-bottom: 0.2rem;
+        letter-spacing: 1px;
+      }
+
+      .second_bar p {
+        font-size: 20px;
+        color: #555555;
+      }
+
+      .kulogo img,
+      .englogo img {
+        width: 120px;
+        height: 120px;
+        padding: 5px;
+      }
+
+      .navbar {
+        margin-top: 10px;
+        color: #ffffff;
+        background-color: #3e64ff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-weight: 500;
+      }
+
+      .navbar-nav .nav-link {
+        color: #ffffff;
+        margin-right: 15px;
+        transition: 0.1s ease;
+        font-size: 18px;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        transform: scale(1.05);
+        border-radius: 5px;
+      }
+
+      .dropdown-menu {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        background-color: #3e64ff;
+        color: #ffffff;
+      }
+
+      .dropdown-item:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        font-size: 20px;
+        border-radius: 10px;
+        transition: all 0.2s ease-in-out;
+        border-radius: 50px;
+      }
+      a.dropdown-item {
+        color: #ffffff;
+        font-size: 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* Show dropdown on hover */
+      .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; /* aligns the dropdown neatly */
+      }
+
+      /* Optional: smooth transition for better UX */
+      .dropdown-menu {
+        transition: all 0.3s ease;
+      }
+      
+      .fourth_bar {
+        margin-top: 40px;
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+        padding: 30px;
+      }
+
+      .fourth_bar h2 {
+        text-align: center;
+        color: #113f67;
+        text-decoration: underline;
+        margin-bottom: 25px;
+      }
+
+      .filter-bar {
+        text-align: end;
+        margin-bottom: 20px;
+      }
+
+      .filter-bar label {
+        font-weight: 600;
+        margin-right: 8px;
+      }
+
+      .filter-bar select {
+        border-radius: 5px;
+        padding: 4px 8px;
+        margin-right: 20px;
+      }
+
+      /* Card Styling */
+      .project-card {
+        border: none;
+        border-radius: 12px;
+        background: #f8faff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        transition: transform 0.2s ease;
+        margin: 20px;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card-header {
+        background-color: #3e64ff;
+        color: #fff;
+        font-weight: bold;
+        font-size: 18px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+      }
+
+      .card-body p {
+        margin: 5px 0;
+        font-size: 15px;
+      }
+
+      .card-body strong {
+        color: #113f67;
+      }
+
+      @media (max-width: 768px) {
+        .filter-bar {
+          text-align: center;
+        }
+        .filter-bar select {
+          margin: 10px 5px;
+        }
+      }
+      .fourth_bar h2 i{
+        position: relative;
+        top: 12px;
+        right: 15px;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: #111;
+        color: #fff;
+        padding: 15px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+    
+      @media (max-width: 768px) {
+        .second_bar {
+          flex-direction: column;
+        }
+        .fourth_bar{
+            flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="line"></div>
+    <!-- Header Section -->
+    <div class="container-fluid second_bar">
+      <div class="row align-items-center w-100">
+        <div class="col-md-2 kulogo mb-3 mb-md-0">
+          <img src="../imgs/ku-logo.png" alt="ku_logo" />
+        </div>
+
+        <div class="col-md-8 text-center">
+          <h2>KU College of Engineering and Technology</h2>
+          <h3>KAKATIYA UNIVERSITY</h3>
+          <p>Warangal - 506009</p>
+        </div>
+        <div class="col-md-2 englogo">
+          <img src="../imgs/engin logo.png" alt="engineering_logo" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Bar -->
+    <div class="first_bar"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/"
+                ><i class="fa-solid fa-house"></i> Home</a
+              >
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Students</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/studentLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/studentRegistation">Sign Up</a></li>
+                <li><a class="dropdown-item" href="/studentAchievments">Students Achievment</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Projects</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/miniProject">Mini Projects</a></li>
+                <li><a class="dropdown-item" href="/majorProject">Major Projects</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Faculty & Staff</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/facultyLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/facultyRegistation">Sign Up</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+        <!-- Main Content -->
+    <div class="container fourth_bar">
+      <h2><i class="fa-solid fa-diagram-project fa-2x "></i>MINI PROJECTS</h2>
+
+      <div class="filter-bar">
+        <label for="year">Year:</label>
+        <select id="year">
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+        </select>
+
+        <label for="branch">Branch:</label>
+        <select id="branch">
+          <option>IT</option>
+          <option>CSE</option>
+          <option>CSD</option>
+          <option>ECE</option>
+          <option>EEE</option>
+          <option>MECH</option>
+          <option>CIVIL</option>
+        </select>
+      </div>
+
+      <div class="row g-4 justify-content-center ">
+        <!-- Card 1 -->
+        <div class="col-md-5 col-lg-4">
+          <div class="card project-card">
+            <div class="card-header">S.No: 1</div>
+            <div class="card-body">
+              <p><strong>Project Title:</strong> Smart Waste Management System</p>
+              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
+              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
+              <p><strong>Department:</strong> CSE</p>
+              <p><strong>Type:</strong> Major Project</p>
+              <p><strong>Year:</strong> 2025</p>
+              <p>
+                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
+                and mobile tracking for efficient management.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-5 col-lg-4">
+          <div class="card project-card">
+            <div class="card-header">S.No: 2</div>
+            <div class="card-body">
+              <p><strong>Project Title:</strong> AI-based Health Prediction</p>
+              <p><strong>Guide:</strong> Prof. S. Mahesh</p>
+              <p><strong>Team Members:</strong> Priya, Kiran, Naveen</p>
+              <p><strong>Department:</strong> IT</p>
+              <p><strong>Type:</strong> Major Project</p>
+              <p><strong>Year:</strong> 2025</p>
+              <p>
+                <strong>Abstract:</strong> A predictive model using AI and ML to detect diseases from
+                patient health data and provide preventive solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+
+
+         <div class="col-md-5 col-lg-4">
+          <div class="card project-card">
+            <div class="card-header">S.No: 1</div>
+            <div class="card-body">
+              <p><strong>Project Title:</strong> Smart Waste Management System</p>
+              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
+              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
+              <p><strong>Department:</strong> CSE</p>
+              <p><strong>Type:</strong> Major Project</p>
+              <p><strong>Year:</strong> 2025</p>
+              <p>
+                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
+                and mobile tracking for efficient management.
+              </p>
+            </div>
+          </div>
+        </div>
+
+
+ <div class="col-md-5 col-lg-4">
+          <div class="card project-card">
+            <div class="card-header">S.No: 1</div>
+            <div class="card-body">
+              <p><strong>Project Title:</strong> Smart Waste Management System</p>
+              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
+              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
+              <p><strong>Department:</strong> CSE</p>
+              <p><strong>Type:</strong> Major Project</p>
+              <p><strong>Year:</strong> 2025</p>
+              <p>
+                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
+                and mobile tracking for efficient management.
+              </p>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-md-5 col-lg-4">
+          <div class="card project-card">
+            <div class="card-header">S.No: 1</div>
+            <div class="card-body">
+              <p><strong>Project Title:</strong> Smart Waste Management System</p>
+              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
+              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
+              <p><strong>Department:</strong> CSE</p>
+              <p><strong>Type:</strong> Major Project</p>
+              <p><strong>Year:</strong> 2025</p>
+              <p>
+                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
+                and mobile tracking for efficient management.
+              </p>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-md-5 col-lg-4">
+          <div class="card project-card">
+            <div class="card-header">S.No: 1</div>
+            <div class="card-body">
+              <p><strong>Project Title:</strong> Smart Waste Management System</p>
+              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
+              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
+              <p><strong>Department:</strong> CSE</p>
+              <p><strong>Type:</strong> Major Project</p>
+              <p><strong>Year:</strong> 2025</p>
+              <p>
+                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
+                and mobile tracking for efficient management.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2025 KU College of Engineering and Technology | Developed by <b>MIKKILI PAULSUMANTH</b></p>
+    </div>
+
+    <script src="../bootstrap.js"></script>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #004d99, #0073e6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      width: 900px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .left {
+      flex: 1;
+      background: url("../imgs/kakatiyauniversity.webp") no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      flex-direction: column;
+      padding: 40px;
+    }
+
+    .right {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #004d99;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #004d99;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #0073e6;
+      box-shadow: 0 0 8px rgba(0, 115, 230, 0.3);
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #004d99;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0066cc;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .links a {
+      color: #004d99;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <!-- <h2>Join the Faculty Network</h2>
+      <p>Register to access advanced tools and manage your students easily.</p> -->
+    </div>
+    <div class="right">
+      <h2>Faculty Registration</h2>
+      <form>
+        <div class="input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" placeholder="Full Name" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-id-card"></i>
+          <input type="text" placeholder="Faculty ID" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" placeholder="Email ID" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-key"></i>
+          <input type="text" placeholder="Enter OTP" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" placeholder="Password" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" placeholder="Confirm Password" required>
+        </div>
+        <button class="btn">Sign Up</button>
+        <div class="links">
+          <a href="/facultyLogin">Already have an account? Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

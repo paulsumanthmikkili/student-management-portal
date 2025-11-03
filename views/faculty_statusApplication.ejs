@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faculty - Application Status</title>
+    <link rel="stylesheet" href="../bootstrap.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <style>
+      :root {
+        --light-blue: #e8f0ff;
+        --primary: #6daffe;
+        --secondary: #3a8dff;
+        --white: #ffffff;
+        --text-dark: #1b1b1b;
+        --shadow-light: rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--light-blue);
+        margin: 0;
+        padding: 0;
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        background: var(--white);
+        position: fixed;
+        left: 0;
+        top: 0;
+        border-radius: 0 25px 25px 0;
+        box-shadow: 2px 0 15px var(--shadow-light);
+        padding: 25px 20px;
+        transition: 0.3s ease;
+      }
+
+      .profile {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .profile i {
+        font-size: 70px;
+        color: var(--primary);
+        background: var(--light-blue);
+        border-radius: 50%;
+        padding: 20px;
+        box-shadow: inset 3px 3px 5px #d1e0ff, inset -3px -3px 5px #ffffff;
+      }
+
+      .profile h4 {
+        margin-top: 12px;
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--secondary);
+      }
+
+      .menu a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        padding: 12px 15px;
+        border-radius: 10px;
+        margin: 8px 0;
+        transition: 0.3s ease;
+      }
+
+      .menu a i {
+        margin-right: 15px;
+        font-size: 20px;
+        color: var(--primary);
+      }
+
+      .menu a:hover,
+      .menu a.active {
+        background: var(--primary);
+        color: white;
+        transform: translateX(6px);
+        box-shadow: 0 5px 12px rgba(109, 175, 254, 0.4);
+      }
+
+      .menu a:hover i,
+      .menu a.active i {
+        color: white;
+      }
+
+      /* Topbar */
+      .topbar {
+        position: fixed;
+        left: 260px;
+        top: 0;
+        right: 0;
+        height: 70px;
+        background: var(--white);
+        box-shadow: 0 2px 10px var(--shadow-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        z-index: 10;
+      }
+
+      .topbar h3 {
+        color: var(--secondary);
+        font-weight: 600;
+      }
+
+      /* Content */
+      .content {
+        margin-left: 260px;
+        margin-top: 90px;
+        padding: 30px;
+      }
+
+      .dashboard-title {
+        font-weight: 600;
+        font-size: 24px;
+        color: var(--text-dark);
+        margin-bottom: 20px;
+      }
+
+      /* Table */
+      .table-container {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 5px 5px 15px #d1e0ff, -5px -5px 15px #ffffff;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 15px;
+      }
+
+      th {
+        background: var(--primary);
+        color: white;
+      }
+
+      tr:hover {
+        background-color: #f1f7ff;
+      }
+
+      .status {
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 5px 10px;
+      }
+
+      .approved {
+        background-color: #d1f7d6;
+        color: #1f7a1f;
+      }
+
+      .pending {
+        background-color: #fff4c2;
+        color: #a67c00;
+      }
+
+      .rejected {
+        background-color: #ffd6d6;
+        color: #c70000;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .sidebar {
+          left: -270px;
+        }
+
+        .sidebar.active {
+          left: 0;
+        }
+
+        .topbar {
+          left: 0;
+        }
+
+        .content {
+          margin-left: 0;
+          padding-top: 100px;
+        }
+      }
+
+      .toggle-btn {
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: var(--primary);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 12px;
+        z-index: 1001;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(109, 175, 254, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .toggle-btn {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Toggle Button -->
+    <button class="toggle-btn" onclick="toggleSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="profile">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <h4>Faculty Portal</h4>
+      </div>
+      <div class="menu">
+        <a href="/facultyDashBoard"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+        <a href="/facultyReviewProjects"><i class="fa-solid fa-diagram-project"></i> Project Review</a>
+        <a href="/facultyBonfideApproval"><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
+        <a href="/facultyNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
+        <a href="/facultyStatus" class="active"><i class="fa-solid fa-circle-info"></i> Application Status</a>
+        <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <h3>Application Status</h3>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h2 class="dashboard-title">View Application Status</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Roll No</th>
+              <th>Application Type</th>
+              <th>Submitted On</th>
+              <th>Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hima Bindu</td>
+              <td>21BIO1001</td>
+              <td>Bonafide Certificate</td>
+              <td>2025-10-20</td>
+              <td><span class="status approved">Approved</span></td>
+              <td>Approved by faculty</td>
+            </tr>
+            <tr>
+              <td>Ravi Kumar</td>
+              <td>21BIO1023</td>
+              <td>NCC Participation</td>
+              <td>2025-10-22</td>
+              <td><span class="status pending">Pending</span></td>
+              <td>Awaiting review</td>
+            </tr>
+            <tr>
+              <td>Priya Sharma</td>
+              <td>21BIO1045</td>
+              <td>NSS Camp Approval</td>
+              <td>2025-10-23</td>
+              <td><span class="status rejected">Rejected</span></td>
+              <td>Incomplete form</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>

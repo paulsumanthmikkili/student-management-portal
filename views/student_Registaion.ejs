@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Sign Up | KU College of Engineering</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="../bootstrap.css" />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url("../imgs/kakatiyauniversity.webp") no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .signup-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+      padding: 20px 30px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .signup-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .signup-card img {
+      width: 75px;
+      margin-bottom: 8px;
+    }
+
+    .signup-card h2 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      position: relative;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 16px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #4CAF50;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #43a047;
+    }
+
+    .login-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-links a {
+      color: #007bff;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .login-links a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    @media (max-height: 600px) {
+      body {
+        align-items: flex-start;
+        padding-top: 40px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .signup-card {
+        padding: 25px 18px;
+        max-width: 90%;
+      }
+
+      .signup-card img {
+        width: 60px;
+      }
+
+      .signup-card h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="signup-card">
+    <img src="../imgs/engin logo.png" alt="Engineering Logo" />
+    <h2>Student Sign Up</h2>
+    <h4 id="sucess" style="color: green;"></h4>
+    <h4 id="error" style="color: red; margin-bottom: 10px;"></h4>
+    <form id="form">
+
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" placeholder="Full Name" id="name" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" placeholder="Roll Number"id="rollno" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" placeholder="Email ID" id="email" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div class="con" style="display: flex;">
+        <input type="text" placeholder="Enter OTP" id="otp" style="border-right: none; width: 260px;" required />
+        <button id="otp_button" style="color: #ffffff;  background-color: #4CAF50; width: 100px; border: none; border-radius: 5px;">Send Otp</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="Password" id="password" minlength="6" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="Confirm Password" 
+        id="confirmPassword" minlength="6" required />
+      </div>
+ 
+      <button type="submit" class="btn">Sign Up</button>
+      <div class="login-links">
+        Already have an account?
+        <a href="/studentLogin">Login here</a>
+      </div>
+
+    </form>
+  </div>
+
+ 
+<script>
+  let generatedOtp = null;
+
+  // OTP Button
+  document.getElementById("otp_button").addEventListener("click", async (e) => {
+    e.preventDefault(); // prevent form refresh
+    let mail = document.getElementById("email").value;
+    generatedOtp = Math.floor(1000 + Math.random() * 9000);
+    
+
+    let api = await fetch("http://localhost:5000/optgeneration", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        otpgeneration: generatedOtp,
+        mail: mail,
+      }),
+    });
+    let otpapi=await api.json();
+    if (!api.ok) {
+       document.getElementById("error").innerText =otpapi.message;
+      document.getElementById("sucess").innerText = "";
+    } else {
+       document.getElementById("sucess").innerText = otpapi.message;
+      document.getElementById("error").innerText = "";
+    }
+  });
+
+
+  // Form Submit
+  const form=document.getElementById("form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let rollno = document.getElementById("rollno").value;
+    let email = document.getElementById("email").value;
+    let otp = document.getElementById("otp").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let response = await fetch("http://localhost:5000/StudentAddData", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        rollno,
+        email,
+        otp,
+        password,
+        confirmPassword,
+      }),
+    });
+
+    let text = await response.json();
+
+    if (!response.ok) {
+      document.getElementById("error").innerText = text.message;
+      document.getElementById("sucess").innerText = "";
+    } else {
+      document.getElementById("sucess").innerText = text.message;
+      document.getElementById("error").innerText = "";
+      // Optional redirect after success
+      form.reset();
+      setTimeout(()=>{
+        document.getElementById("sucess").innerText="";
+      },3000);
+    }
+  });
+</script>
+
+   <script src="../bootstrap.js"></script>
+</body>
+</html>

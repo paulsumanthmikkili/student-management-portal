@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login | KU College of Engineering</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="../bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url("../imgs/kakatiyauniversity.webp") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      background-color: rgba(255, 255, 255, 0.97);
+      border-radius: 18px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .login-card img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .login-card h2 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      position: relative;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 16px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #4CAF50;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #43a047;
+    }
+
+    .login-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-links a {
+      color: #007bff;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .login-links a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-text {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .footer-text a {
+      color: #4CAF50;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 576px) {
+      .login-card {
+        padding: 30px 20px;
+        max-width: 90%;
+      }
+
+      .login-card img {
+        width: 65px;
+      }
+
+      .login-card h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div class="login-card">
+    <img src="../imgs/engin logo.png" alt="Engineering Logo">
+    <h2>Student Login</h2>
+    <h4 id="sucess" style="color: green;"></h4>
+    <h4 id="error" style="color: red;"></h4>
+    <form id="form">
+      <div class="input-group">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" placeholder="Enter Roll Number" name="rollno" id="rollno" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="Enter Password" name="password" id="password" minlength="6" required>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+
+      <div class="login-links">
+        <a href="/">Back to Home</a> | 
+        <a href="/studentForgetPassword">Forgot Password?</a>
+      </div>
+
+      <div class="footer-text">
+        Don’t have an account? <a href="/studentRegistation">Sign up</a>
+      </div>
+    </form>
+  </div>
+  <script>
+    let form=document.getElementById("form").addEventListener("submit",async(e)=>{
+      e.preventDefault();
+      let rollno=document.getElementById("rollno").value;
+      let password=document.getElementById("password").value;
+
+      let response=await fetch("http://localhost:5000/StudentLoginData",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          rollno:rollno,
+          password:password,
+        })
+      })
+
+      let text = await response.json();
+      if(!response.ok){
+        document.getElementById("error").innerText=text.message;
+        document.getElementById("sucess").innerText="";
+      }
+      else{
+        location.href="/studentDashBoard"
+      }
+    })
+  </script>
+
+  <script src="../bootstrap.js"></script>
+</body>
+</html>

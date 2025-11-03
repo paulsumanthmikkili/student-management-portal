@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management Portal | KU College of Engineering</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="path/to/pe-icon-7-stroke.css">
+    <link rel="stylesheet" href="../bootstrap.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* Prevent unwanted horizontal scroll */
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      /* Remove Bootstrap's extra gutter causing overflow */
+      .row {
+        --bs-gutter-x: 0 !important;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        font-family: "Poppins", sans-serif;
+        margin: 0px;
+        padding: 0px;
+      }
+      .line {
+        background-color: #3e64ff;
+        height: 15px;
+      }
+
+      /* Header Section */
+      .second_bar {
+        background: #f9f9f6;
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .second_bar h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #113f67;
+        margin-bottom: 0.4rem;
+      }
+
+      .second_bar h3 {
+        font-size: 25px;
+        color: #3e64ff;
+        margin-bottom: 0.2rem;
+        letter-spacing: 1px;
+      }
+
+      .second_bar p {
+        font-size: 20px;
+        color: #555555;
+      }
+
+      .kulogo img,
+      .englogo img {
+        width: 120px;
+        height: 120px;
+        padding: 5px;
+      }
+
+      .navbar {
+        margin-top: 10px;
+        color: #ffffff;
+        background-color: #3e64ff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-weight: 500;
+      }
+
+      .navbar-nav .nav-link {
+        color: #ffffff;
+        margin-right: 15px;
+        transition: 0.1s ease;
+        font-size: 18px;
+      }
+
+      .navbar-nav .nav-link:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        transform: scale(1.05);
+        border-radius: 5px;
+      }
+
+      .dropdown-menu {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        background-color: #3e64ff;
+        color: #ffffff;
+      }
+
+      .dropdown-item:hover {
+        background-color: #ffffff;
+        color: #3e64ff;
+        font-size: 20px;
+        border-radius: 10px;
+        transition: all 0.2s ease-in-out;
+        border-radius: 50px;
+      }
+      a.dropdown-item{
+        color: #ffffff;
+        font-size: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+      }
+      .carousel-inner img {
+        height: 600px;
+      }
+      .third_bar {
+        margin: 0px;
+        padding: 0px;
+      }
+      /* Show dropdown on hover */
+      .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; /* aligns the dropdown neatly */
+      }
+
+      /* Optional: smooth transition for better UX */
+      .dropdown-menu {
+        transition: all 0.3s ease;
+      }
+      .fourth_bar {
+        margin-top: 16px;
+        background-color: #eceeef;
+        padding: 16px 32px;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.2);
+        /* background-color: #F9F9F6; */
+        border-radius: 5px;
+      }
+      .fourth_bar h3 {
+        color: #333333;
+        /* margin-top: 20px; */
+        padding-left: 10px;
+      }
+      .fourth_bar p {
+        margin-top: 20px;
+        font-size: 18px;
+      }
+      .but {
+        background-color: #212331;
+      }
+      .but:hover {
+        background-color: black;
+      }
+      .but a {
+        text-align: center;
+        text-decoration: none;
+        color: #ffffff;
+      }
+      .principal {
+        padding-left: 50px;
+      }
+      .fifth_bar {
+        /* background-color: #171e27; */
+        /* background-color: rgb(75, 79, 84); */
+        background-color: #E6f2ff;
+        margin-top: 10px;
+        padding: 30px;
+        border-radius: 10px;
+        /* box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.2); */
+      }
+      .innerstudent {
+        text-align: center;
+        /* background-color: red; */
+        color: black;
+      }
+      .innerfaculty {
+        text-align: center;
+        /* background-color: yellow; */
+        color: black;
+      }
+      .innerstaff {
+        text-align: center;
+        /* background-color: pink; */
+        color: black;
+      }
+      #student_count {
+        font-size: 40px;
+        padding: 10px;
+        /* background-color: green; */
+        text-align: center;
+      }
+      #facult_count {
+        font-size: 40px;
+        padding: 10px;
+        /* margin-right: 20px; */
+        /* background-color: red; */
+        text-align: center;
+      }
+      #staff_count {
+        font-size: 40px;
+        padding: 10px;
+        /* background-color: green; */
+        text-align: center;
+      }
+      .award {
+        color: black;
+        /* border: 2px solid white; */
+        border-radius: 15px;
+        /* background-color: #ffffff; */
+      }
+      .award h2 {
+        font-size: 35px;
+        margin-left: 40px;
+        margin-bottom: 0px;
+        color: black;
+      }
+      .awards_block {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #ffffff;
+      }
+      .awards_block img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 20px;
+      }
+      .awards_block h2 {
+        font-size: 20px;
+        margin-left: 0px;
+        padding: 20px;
+        
+      }
+      .sixth_bar{
+        margin-top: 10px;
+      }
+      .sixth_bar h2{
+        padding: 10px 30px;
+        color: black;
+      }
+      .sixth_bar h2 a{
+        text-decoration: none;
+        font-size: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 0px;
+        color: black;
+
+      }
+      .sixth_bar .card{
+        margin:10px  18px;
+      }
+      .seventh_bar{
+        align-items: center;
+        background-color: black;
+        color: white;
+
+       
+      }
+      .seventh_bar h4{
+        font-size: 15px;
+        padding: 20px 50px;
+        margin-left: 100px;
+      }
+      @media (max-width: 768px) {
+        .second_bar {
+          flex-direction: column;
+        }
+        .fourth_bar {
+          flex-direction: column;
+        }
+        .fifth_bar {
+          flex-direction: column;
+        }
+      .sixth_bar{
+        flex-direction: column;
+      }
+      .seventh_bar{
+        flex-direction: column;
+      }
+      }
+
+      /* Footer */
+      .footer {
+        background-color: #111;
+        color: #fff;
+        padding: 15px 0;
+        text-align: center;
+        /* margin-top: 40px; */
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="line"></div>
+    <!-- Header Section -->
+    <div class="container-fluid second_bar">
+      <div class="row align-items-center w-100">
+        <div class="col-md-2 kulogo mb-3 mb-md-0">
+          <img src="../imgs/ku-logo.png" alt="ku_logo" />
+        </div>
+
+        <div class="col-md-8 text-center">
+          <h2>KU College of Engineering and Technology</h2>
+          <h3>KAKATIYA UNIVERSITY</h3>
+          <p>Warangal - 506009</p>
+        </div>
+        <div class="col-md-2 englogo">
+          <img src="../imgs/engin logo.png" alt="engineering_logo" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Bar -->
+    <div class="first_bar"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/"
+                ><i class="fa-solid fa-house"></i> Home</a
+              >
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Students</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/studentLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/studentRegistation">Sign Up</a></li>
+                <li><a class="dropdown-item" href="/studentAchievments">Students Achievment</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Projects</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="./miniProject">Mini Projects</a></li>
+                <li><a class="dropdown-item" href="./majorProject">Major Projects</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Faculty & Staff</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/facultyLogin">Login</a></li>
+                <li><a class="dropdown-item" href="/facultyRegistation">Sign Up</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid third_bar">
+      <div class="row">
+        <div
+          id="carouselExampleInterval"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="1000">
+              <img
+                src="../imgs/it.webp"
+                class="d-block w-100"
+                alt="..."
+              />
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+              <img
+                src="../imgs/eee.webp"
+                class="d-block w-100"
+                alt="..."
+              />
+            </div>
+
+            <div class="carousel-item" data-bs-interval="2000">
+              <img
+                src="../imgs/mech.webp"
+                class="d-block w-100"
+                alt="..."
+              />
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+              <img
+                src="../imgs/it projects.avif"
+                class="d-block w-100"
+                alt="..."
+              />
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container fourth_bar">
+      <div class="row align-items-center w-100">
+        <div class="col-md-8">
+          <h3><i class="fa fa-edit"></i>Welcome</h3>
+          <p>
+            KU College of Engineering & Technology (KUCE&T), Kakatiya University
+            Campus, located at Warangal, Telangana State, India. It was
+            established in the year 2009 with the mission and vision to
+            inculcate a competitive spirit and disseminate knowledge to
+            students. It has been accredited with an ‘A+’ Grade by NAAC. The
+            University has a sprawling campus of 650 acres with excellent
+            infrastructure for academic activities, sports, and extra-curricular
+            activities. Facilities include modern computer labs, air-conditioned
+            seminar halls, well-ventilated classrooms, well-equipped
+            laboratories, and a well-stocked library. From its inception, the
+            College has attracted high-ranking students from EAMCET and ECET at
+            the state level. With continuous efforts by the administration,
+            faculty, and students, the College has demonstrated academic
+            excellence, leading to a progressive intake of higher-ranked
+            students. Additionally, four batches of students have successfully
+            graduated and secured placements, with 20% to 40% of students
+            regularly pursuing higher education at foreign universities.
+          </p>
+          <button class="but"><a href="/about ">Read More</a></button>
+        </div>
+        <div class="principal col-md-4">
+          <h3 style="padding: 10px; margin-left: 80px; color: black">
+            Principal
+          </h3>
+          <div class="card" style="width: 18rem">
+            <img
+              src="../imgs/principal.jpg"
+              class="card-img-top"
+              alt="principal"
+            />
+          </div>
+          <h3 style="margin-top: 10px; margin-left: 50px; color: black">
+            Dr. N. Ramana
+          </h3>
+        </div>
+      </div>
+    </div>
+
+     <!-- <div class="container fifth_bar">
+      <div class="row align-items-center w-100">
+        <div class="award col-md-6">
+          <h2><i class="pe-7s-info"></i>Awards & Recognition</h2>
+          <div class="awards_block">
+            <img src="../imgs/nirf.png" alt="nirf" />
+            <h2>
+              Kakatiya University (KU), Warangal: Ranked in the 101-125 band for
+              the overall university category in the NIRF 2025 rankings.
+            </h2>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="innerstudent">
+            <i class="fa fa-graduation-cap mb-20 text-theme-colored2 fa-3x"></i>
+            <h2 id="student_count">0</h2>
+            <h2>Student</h2>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="innerfaculty">
+            <i class="fa fa-user-plus mb-20 text-theme-colored2 fa-3x"></i>
+            <h2 id="facult_count">0</h2>
+            <h2>Faculty</h2>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="innerstaff">
+            <i class="fa fa-users mb-20 text-theme-colored2 fa-3x"></i>
+            <h2 id="staff_count">0</h2>
+            <h2>Staff</h2>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+
+
+    <div class="container sixth_bar">
+      <div class="row align-items-center w-100">
+        <h2><i class="pe-7s-study animated"></i>Students Achievment</h2>
+
+        <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+
+         <div class="card" style="width: 18rem">
+          <img src="../imgs/cartoon-cute-school-boy-photo.jpg" class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+        <h2><a href="/studentAchievments" style="color: #3e64ff; text-decoration: underline;">All Student Achievment</a></h2>
+      </div>
+    </div>
+
+     <div class="container-fluid fifth_bar">
+      <div class="row align-items-center w-100">
+        <div class="award col-md-6">
+          <h2><i class="pe-7s-info"></i>Awards & Recognition</h2>
+          <div class="awards_block">
+            <img src="../imgs/nirf.png" alt="nirf" />
+            <h2>
+              Kakatiya University (KU), Warangal: Ranked in the 101-125 band for
+              the overall university category in the NIRF 2025 rankings.
+            </h2>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="innerstudent">
+            <i class="fa fa-graduation-cap mb-20 text-theme-colored2 fa-3x"></i>
+            <h2 id="student_count">0</h2>
+            <h2>Student</h2>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="innerfaculty">
+            <i class="fa fa-user-plus mb-20 text-theme-colored2 fa-3x"></i>
+            <h2 id="facult_count">0</h2>
+            <h2>Faculty</h2>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="innerstaff">
+            <i class="fa fa-users mb-20 text-theme-colored2 fa-3x"></i>
+            <h2 id="staff_count">0</h2>
+            <h2>Staff</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+   
+   <div class="footer">
+      <p>© 2025 KU College of Engineering and Technology | Developed by <b>MIKKILI PAULSUMANTH</b></p>
+    </div>
+
+    <script>
+     function animateCounter(id, target, duration = 0.6) {
+  const element = document.getElementById(id);
+  const startTime = performance.now();
+
+  function easeOutQuad(t) {
+    // easing function: starts fast, ends slow
+    return t * (2 - t);
+  }
+
+  function update(currentTime) {
+    const progress = Math.min((currentTime - startTime) / (duration * 1000), 1);
+    const eased = easeOutQuad(progress);
+    const current = Math.floor(eased * target);
+    element.textContent = current.toLocaleString();
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      element.textContent = target.toLocaleString();
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+// Smooth & natural animation
+animateCounter("student_count", 5000, 0.9);
+animateCounter("facult_count", 500, 0.9);
+animateCounter("staff_count", 300, 0.9);
+
+
+    </script>
+
+    <script src="../bootstrap.js"></script>
+  </body>
+</html>
