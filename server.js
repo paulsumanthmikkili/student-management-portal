@@ -125,8 +125,36 @@ app.get("/facultyNccNssApplication",(req,res)=>{
     return res.status(200).render("faculty_ncc_nssApproval")
 })
 
-
 let SystemOtp=null;
+let SystemForgetOtp=null;
+
+let mailfun = async (otp, mail, res) => {
+  let transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: "paulsumanthmikkili@gmail.com",
+      pass: "dxhawkodkdauuzrz",
+    },
+  });
+
+  let options = {
+    from: "paulsumanthmikkili@gmail.com",
+    to: mail,
+    subject: "KU Student Management Portal OTP",
+    text: `Your OTP is: ${otp}`,
+  };
+
+  transporter.sendMail(options, (err, info) => {
+    if (err) {
+      return res.status(400).json({ message: "Failed to send OTP. Try again." });
+    } else {
+        console.log("opt send sucessfully",info.response);
+      return res.status(200).json({ message: "OTP sent to your email!" });
+    }
+  });
+};
+
+
 app.post('/optgeneration',(req,res)=>{
     const {otpgeneration,mail} = req.body;
     SystemOtp=otpgeneration;
@@ -136,33 +164,7 @@ app.post('/optgeneration',(req,res)=>{
         })
     }
     else{
-let transpoter=nodemailer.createTransport({
-    service:"gmail",
-    auth:{
-        user:"paulsumanthmikkili@gmail.com",
-        pass:"dxhawkodkdauuzrz"
-    }
-})
-let option={
-    from:"paulsumanthmikkili@gmail.com",
-    to:mail,
-    subject:"kucet student management portal login",
-    text:`your registering otp :${otpgeneration}`
-}
-transpoter.sendMail(option,(err,info)=>{
-if(err){
-    console.log("mail error")
-    return res.status(400).json({
-      message:  "fail to send otp",
-    })
-}
-else{
-    console.log("mail send sucessfully",info.response);
-   return res.status(200).json({
-        message:"OTP sent to your email!",
-    })
-}
-})
+        mailfun(otpgeneration,mail,res);
     }
 })
 
@@ -218,13 +220,13 @@ app.post("/StudentLoginData",async(req,res)=>{
         let exist = await student_newRegisterData.findOne({rollno:rollno});
         if(!exist){
            return res.status(401).json({
-                message:"invalid rollno"
+                message:"User not registered"
             })
         }
         let hash = await bcrypt.compare(password,exist.password);
       if(!hash){
        return res.status(401).json({
-            message:"invalid password"
+            message:"Invalid password"
         })
         }
         else{
@@ -241,6 +243,8 @@ app.post("/StudentLoginData",async(req,res)=>{
     }
 })
 
+//student Logout
+
 app.post('/logout',(req,res)=>{
     req.session.destroy((err)=>{
         if(err) throw err;
@@ -248,6 +252,58 @@ app.post('/logout',(req,res)=>{
            res.redirect('/studentLogin')
         }
     })
+})
+
+
+app.post('/forgetPasswordOtp',async(req,res)=>{
+    const {rollno,otpgeneration} = req.body;
+    SystemForgetOtp=otpgeneration;
+    let data=await student_newRegisterData.findOne({rollno});
+    let existingMail=data.email;
+    if(!existingMail){
+        return res.status(400).json({
+            message:"no mail found"
+        })
+          }
+          else {
+  mailfun(SystemForgetOtp, existingMail, res);
+}
+
+    
+})
+
+
+//studentforget password
+app.put('/StudentForgetPassword',async(req,res)=>{
+    const {rollno,otp,password} = req.body;
+    try{
+        let exist = await student_newRegisterData.findOne({rollno});
+        if(!exist){
+          return  res.status(400).json({
+                message:"rollno no exixting"
+            })
+        }
+        else if(parseInt(otp)!==parseInt(SystemForgetOtp)){
+           return res.status(400).json({
+                message:"otp invalid"
+            })
+        }
+        else{
+            let saltRounds=12;
+            let hashPassword=await bcrypt.hash(password,saltRounds);
+           exist.password = hashPassword;
+           await exist.save();
+           res.status(200).json({
+            message:"password change successfully"
+           })
+        }
+
+    }
+    catch(err){
+        res.status(500).json({
+            message:"Server error"
+        })
+    }
 })
 
 

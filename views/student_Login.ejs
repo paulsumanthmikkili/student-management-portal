@@ -160,7 +160,6 @@
   <div class="login-card">
     <img src="../imgs/engin logo.png" alt="Engineering Logo">
     <h2>Student Login</h2>
-    <h4 id="sucess" style="color: green;"></h4>
     <h4 id="error" style="color: red;"></h4>
     <form id="form">
       <div class="input-group">
@@ -205,7 +204,9 @@
       let text = await response.json();
       if(!response.ok){
         document.getElementById("error").innerText=text.message;
-        document.getElementById("sucess").innerText="";
+         setTimeout(()=>{
+        document.getElementById("error").innerText ="";
+      },3000)
       }
       else{
         location.href="/studentDashBoard"

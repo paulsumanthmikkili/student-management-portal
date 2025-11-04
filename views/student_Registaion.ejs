@@ -200,35 +200,70 @@
  
 <script>
   let generatedOtp = null;
+  let otp_button = document.getElementById("otp_button");
+  let successMsg = document.getElementById("sucess");
+  let errorMsg = document.getElementById("error");
+  const form = document.getElementById("form");
 
-  // OTP Button
-  document.getElementById("otp_button").addEventListener("click", async (e) => {
-    e.preventDefault(); // prevent form refresh
+  // OTP Button Logic
+  otp_button.addEventListener("click", async (e) => {
+    e.preventDefault(); // prevent form submission
     let mail = document.getElementById("email").value;
-    generatedOtp = Math.floor(1000 + Math.random() * 9000);
-    
 
-    let api = await fetch("http://localhost:5000/optgeneration", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        otpgeneration: generatedOtp,
-        mail: mail,
-      }),
-    });
-    let otpapi=await api.json();
-    if (!api.ok) {
-       document.getElementById("error").innerText =otpapi.message;
-      document.getElementById("sucess").innerText = "";
-    } else {
-       document.getElementById("sucess").innerText = otpapi.message;
-      document.getElementById("error").innerText = "";
+    if (!mail) {
+      errorMsg.innerText = "Please enter your email first!";
+      setTimeout(() => (errorMsg.innerText = ""), 3000);
+      return;
+    }
+
+    generatedOtp = Math.floor(1000 + Math.random() * 9000);
+
+    // Disable the OTP button for 30 seconds
+    otp_button.disabled = true;
+    otp_button.style.backgroundColor = "#888";
+    otp_button.innerText = "Wait 30s...";
+    let countdown = 30;
+
+    let timer = setInterval(() => {
+      countdown--;
+      otp_button.innerText = `Wait ${countdown}s...`;
+      if (countdown <= 0) {
+        clearInterval(timer);
+        otp_button.disabled = false;
+        otp_button.style.backgroundColor = "#4CAF50";
+        otp_button.innerText = "Send OTP";
+      }
+    }, 1000);
+
+    try {
+      let api = await fetch("http://localhost:5000/optgeneration", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          otpgeneration: generatedOtp,
+          mail: mail,
+        }),
+      });
+
+      let otpApi = await api.json();
+
+      if (!api.ok) {
+        errorMsg.innerText = otpApi.message;
+        setTimeout(() => (errorMsg.innerText = ""), 3000);
+      } else {
+        successMsg.innerText = otpApi.message;
+        setTimeout(() => (successMsg.innerText = ""), 3000);
+      }
+    } catch (err) {
+      errorMsg.innerText = "Something went wrong. Try again.";
+      setTimeout(() => (errorMsg.innerText = ""), 3000);
+      otp_button.disabled = false;
+      otp_button.style.backgroundColor = "#4CAF50";
+      otp_button.innerText = "Send OTP";
     }
   });
 
-
-  // Form Submit
-  const form=document.getElementById("form");
+  // Form Submit Logic
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -255,19 +290,18 @@
     let text = await response.json();
 
     if (!response.ok) {
-      document.getElementById("error").innerText = text.message;
-      document.getElementById("sucess").innerText = "";
+      errorMsg.innerText = text.message;
+      successMsg.innerText = "";
+      setTimeout(() => (errorMsg.innerText = ""), 3000);
     } else {
-      document.getElementById("sucess").innerText = text.message;
-      document.getElementById("error").innerText = "";
-      // Optional redirect after success
+      successMsg.innerText = text.message;
+      errorMsg.innerText = "";
       form.reset();
-      setTimeout(()=>{
-        document.getElementById("sucess").innerText="";
-      },3000);
+      setTimeout(() => (successMsg.innerText = ""), 3000);
     }
   });
 </script>
+
 
    <script src="../bootstrap.js"></script>
 </body>

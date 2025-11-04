@@ -244,6 +244,18 @@
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(109, 175, 254, 0.4);
     }
+     #logout{
+      width: 100%;
+      border-radius: 10px;
+      background-color: #3a8dff;
+      color: white;
+      height: 40px;
+      border: none;
+      margin-left: 5px;
+    }
+    #logout:hover{
+      background-color: red;
+    }
 
     @media (max-width: 768px) {
       .toggle-btn {
@@ -274,7 +286,9 @@
       <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
       <a href="/studentStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
       <a href="#"><i class="fa-solid fa-qrcode"></i> QR Code</a>
-      <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+       <form action="/logout" method="post">
+        <button id="logout">Logout</button>
+      </form>
     </div>
   </div>
 

@@ -285,6 +285,18 @@
       background-color: #78909c;
       transform: translateY(-2px);
     }
+     #logout{
+      width: 100%;
+      border-radius: 10px;
+      background-color: #3a8dff;
+      color: white;
+      height: 40px;
+      border: none;
+      margin-left: 5px;
+    }
+    #logout:hover{
+      background-color: red;
+    }
 
 
     /* Responsive */
@@ -338,7 +350,9 @@
       <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
       <a href="/studentStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
       <a href="#"><i class="fa-solid fa-qrcode"></i> QR Code</a>
-      <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+       <form action="/logout" method="post">
+        <button id="logout">Logout</button>
+      </form>
     </div>
   </div>
 
