@@ -108,7 +108,19 @@
     .links a:hover {
       text-decoration: underline;
     }
+    #otpButton{
+      width: 150px;
+      height: 50px;
+      border: none;
+      border-radius: 5px;
+      background-color: #004d99;
+      color: #fff;
 
+    }
+    #otpButton:hover{
+      background-color: #0073e6;
+      color: black;
+    }
     @media (max-width: 768px) {
       .container {
         flex-direction: column;
@@ -125,30 +137,35 @@
     </div>
     <div class="right">
       <h2>Faculty Registration</h2>
-      <form>
+      <h4 id="sucess" style="color: green; text-align: center;"></h4>
+      <h4 id="error" style="color: red; text-align: center;"></h4>
+      <form id="forms">
         <div class="input-group">
           <i class="fa-solid fa-user"></i>
-          <input type="text" placeholder="Full Name" required>
+          <input type="text" placeholder="Full Name" id="name" required>
         </div>
         <div class="input-group">
           <i class="fa-solid fa-id-card"></i>
-          <input type="text" placeholder="Faculty ID" required>
+          <input type="text" placeholder="Faculty ID" id="facultyId" required>
         </div>
         <div class="input-group">
           <i class="fa-solid fa-envelope"></i>
-          <input type="email" placeholder="Email ID" required>
+          <input type="email" placeholder="Email ID" id="email" required>
         </div>
         <div class="input-group">
           <i class="fa-solid fa-key"></i>
-          <input type="text" placeholder="Enter OTP" required>
+          <div class="con" style="display: flex; justify-content: center;align-items: center;">
+          <input type="text" placeholder="Enter OTP" id="otp" required>
+          <button id="otpButton">Send otp</button>
+          </div>
         </div>
         <div class="input-group">
           <i class="fa-solid fa-lock"></i>
-          <input type="password" placeholder="Password" required>
+          <input type="password" placeholder="Password" id="password" minlength="6" required>
         </div>
         <div class="input-group">
           <i class="fa-solid fa-lock"></i>
-          <input type="password" placeholder="Confirm Password" required>
+          <input type="password" placeholder="Confirm Password" id="confirmPassword" minlength="6" required>
         </div>
         <button class="btn">Sign Up</button>
         <div class="links">
@@ -157,5 +174,113 @@
       </form>
     </div>
   </div>
+  <script>
+    
+    const form=document.getElementById("forms");
+    const otpButton=document.getElementById("otpButton");
+    
+
+
+    otpButton.addEventListener("click",async(e)=>{
+    let email=  document.getElementById("email").value;
+      if(!email){
+        document.getElementById("error").innerText="please enter email";
+        setTimeout(()=>{
+          document.getElementById("error").innerText=""
+        },4000);
+        return;
+      }
+      let otpgeneartion=Math.floor(1000+Math.random()*9000);
+      
+      otpButton.disable=true;
+      otpButton.style.backgroundColor="#888";
+      otpButton.innerText="wait 30s....";
+      countdown=30;
+      let timer=setInterval(()=>{
+        countdown--;
+        otpButton.innerText=`wait ${countdown}s...`;
+        if(countdown<=0){
+          clearInterval(timer);
+          otpButton.disable=false;
+           otpButton.style.backgroundColor="#004d99"
+          otpButton.innerText="Send Otp";    
+      }
+      },1000);
+      try{
+      let response=await fetch('http://localhost:5000/FacultyRegisterOtp',{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+        },
+        body:JSON.stringify({
+          otpgeneartion,
+          email
+        })
+      });
+
+      let text=await response.json();
+      if(!response.ok){
+        document.getElementById("error").innerText=text.message;
+        setTimeout(()=>{
+         document.getElementById("error").innerText="";
+        },4000)
+      }
+      else{
+        document.getElementById("sucess").innerText=text.message;
+        setTimeout(()=>{
+          document.getElementById("sucess").innerText=""
+        },4000);
+      }
+    }
+    catch(err){
+        otpButton.disable=false;
+        otpButton.style.backgroundColor="#004d99";
+      otpButton.innerText="Send otp";
+       }
+    });
+
+  
+
+    form.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+       let name=document.getElementById("name").value;
+    let facultyId=document.getElementById("facultyId").value;
+    let email=document.getElementById("email").value;
+    let otp=document.getElementById("otp").value;
+    let password=document.getElementById("password").value;
+    let confirmPassword=document.getElementById("confirmPassword").value;
+      const response=await fetch('http://localhost:5000/facultyAddData',{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+        },
+        body:JSON.stringify({
+          name:name,
+          facultyId:facultyId,
+          email:email,
+          otp:otp,
+          password:password,
+          confirmPassword:confirmPassword
+        })
+      })
+      let text=await response.json();
+      if(!response.ok){
+        document.getElementById("error").innerText=text.message;
+        setTimeout(()=>{
+          document.getElementById("error").innerText="";
+        },4000)
+      }
+      else{
+        document.getElementById("sucess").innerText=text.message;
+        form.reset();
+        setTimeout(()=>{
+          document.getElementById("sucess").innerText="";
+        },4000)
+      }
+    })
+
+   
+  </script>
+  <script src="../bootstrap.js"></script>
 </body>
 </html>

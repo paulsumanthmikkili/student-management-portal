@@ -156,14 +156,16 @@
     </div>
     <div class="right">
       <h2>Faculty Login</h2>
-      <form>
+      <h4 id="sucess" style="color: green; text-align: center;"></h4>
+      <h4 id="error" style="color: red; text-align: center;"></h4>
+      <form id="form">
         <div class="input-group">
           <i class="fa-solid fa-id-card"></i>
-          <input type="text" placeholder="Faculty ID" required>
+          <input type="text" placeholder="Faculty ID" id="facultyId" name="facultyId" required>
         </div>
         <div class="input-group">
           <i class="fa-solid fa-lock"></i>
-          <input type="password" placeholder="Password" required>
+          <input type="password" placeholder="Password" id="password" name="password" minlength="6" required>
         </div>
         <button class="btn">Login</button>
         <div class="links">
@@ -174,5 +176,39 @@
       </form>
     </div>
   </div>
+  <script>
+    const form=document.getElementById("form");
+    form.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+      let facultyId=document.getElementById("facultyId").value;
+      let password=document.getElementById("password").value;
+      let reponse=await fetch('http://localhost:5000/FacultyLoginData',{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+        },
+        body:JSON.stringify({
+          facultyId:facultyId,
+          password:password
+        })
+
+      })
+      let text=await reponse.json();
+      if(!reponse.ok){
+        document.getElementById("error").innerText=text.message;
+        setTimeout(()=>{
+          document.getElementById("error").innerText="";
+        },4000);
+      }
+      else{
+        document.getElementById("sucess").innerText=text.message;
+        location.href="/facultyDashBoard"
+        setTimeout(()=>{
+          document.getElementById("sucess").innerText="";
+        })
+      }
+    })
+  </script>
+  <script src="../bootstrap.js"></script>
 </body>
 </html>

@@ -37,7 +37,6 @@ const store=new mongodbstore({
     uri:process.env.data,
     collection:"kucet_session"
 });
-store.on("error", (error) => console.log("Session Store Error:", error));
 
 //creating session
 app.use(session({
@@ -53,6 +52,15 @@ let studentCheckAuth=(req,res,next)=>{
     }
     else{
         res.redirect('/studentLogin')
+    }
+}
+
+let facultyCheckAuth=(req,res,next)=>{
+    if(req.session.isAuthFaculty){
+        next();
+    }
+    else{
+        res.redirect('/facultyLogin');
     }
 }
 
@@ -109,24 +117,28 @@ app.get("/facultyRegistation",(req,res)=>{
 app.get("/facultyForgetPassword",(req,res)=>{
     return res.status(200).render("faculty_forgetpassword")
 })
-app.get("/facultyDashBoard",(req,res)=>{
+app.get("/facultyDashBoard",facultyCheckAuth,(req,res)=>{
     return res.status(200).render("faculty_dashboard")
 })
-app.get("/facultyStatus",(req,res)=>{
+app.get("/facultyStatus",facultyCheckAuth,(req,res)=>{
     return res.status(200).render("faculty_statusApplication")
 })
-app.get("/facultyBonfideApproval",(req,res)=>{
+app.get("/facultyBonfideApproval",facultyCheckAuth,(req,res)=>{
     return res.status(200).render("faculty_bonfideApproval")
 })
-app.get("/facultyReviewProjects",(req,res)=>{
+app.get("/facultyReviewProjects",facultyCheckAuth,(req,res)=>{
     return res.status(200).render("faculty_reviewProject")
 })
-app.get("/facultyNccNssApplication",(req,res)=>{
+app.get("/facultyNccNssApplication",facultyCheckAuth,(req,res)=>{
     return res.status(200).render("faculty_ncc_nssApproval")
 })
 
-let SystemOtp=null;
-let SystemForgetOtp=null;
+let SystemOtp=null;  //STUDENT REGISTER OTP
+let SystemForgetOtp=null; //STUDENT FORGET PASSWORD OTP
+let Facultyregister_Otp=null; //FACULTY REGISTER OTP
+let FacultyForgetOtp=null; //FACULTY FORGET PASSWORD OTP
+
+/// MAIL SENDING FUNCTION
 
 let mailfun = async (otp, mail, res) => {
   let transporter = nodemailer.createTransport({
@@ -154,6 +166,7 @@ let mailfun = async (otp, mail, res) => {
   });
 };
 
+//STUDENT REGISTER OTP API
 
 app.post('/optgeneration',(req,res)=>{
     const {otpgeneration,mail} = req.body;
@@ -168,7 +181,7 @@ app.post('/optgeneration',(req,res)=>{
     }
 })
 
-//student Register data to database
+//student Register data to database API
 app.post('/StudentAddData',async(req,res)=>{
     const {name,rollno,email,otp,password,confirmPassword}=req.body;
     try{
@@ -213,7 +226,8 @@ app.post('/StudentAddData',async(req,res)=>{
     }
 })
 
-//studentLogin
+//studentLogin API
+
 app.post("/StudentLoginData",async(req,res)=>{
     const {rollno,password}=req.body;
     try{
@@ -254,6 +268,7 @@ app.post('/logout',(req,res)=>{
     })
 })
 
+//STUDENT FORGET PASSWORD OTP API
 
 app.post('/forgetPasswordOtp',async(req,res)=>{
     const {rollno,otpgeneration} = req.body;
@@ -266,14 +281,15 @@ app.post('/forgetPasswordOtp',async(req,res)=>{
         })
           }
           else {
-  mailfun(SystemForgetOtp, existingMail, res);
+     mailfun(SystemForgetOtp, existingMail, res);
 }
 
     
 })
 
 
-//studentforget password
+//studentforget password API
+
 app.put('/StudentForgetPassword',async(req,res)=>{
     const {rollno,otp,password} = req.body;
     try{
@@ -306,6 +322,130 @@ app.put('/StudentForgetPassword',async(req,res)=>{
     }
 })
 
+//FACULTY REGISTER OTP
+app.post('/FacultyRegisterOtp',(req,res)=>{
+    const{otpgeneartion,email}=req.body;
+    Facultyregister_Otp=otpgeneartion;
+    mailfun(otpgeneartion,email,res);
+})
+//FACULTY REGISTER DATA TO DATABASE API
+
+app.post('/FacultyAddData',async(req,res)=>{
+    const {name,facultyId,email,otp,password,confirmPassword} = req.body;
+    try{
+    const exist=await faculty_newRegisterData.findOne({facultyId});
+    if(exist){
+     return res.status(400).json({
+            message:"User already exist"
+        })
+    }
+    else if(parseInt(otp)!==parseInt(Facultyregister_Otp)){
+        return res.status(400).json({
+            message:"Invalid otp"
+        })
+    }
+    else if(password!==confirmPassword){
+        return res.status(400).json({
+            message:"password and confirm password must same"
+        })
+    }
+    else{
+        let saltRounds=12;
+        let hashPassword=await bcrypt.hash(password,saltRounds);
+        const data=new faculty_newRegisterData({name,facultyId,email,password:hashPassword});
+        req.session.person={
+            facultyId,name,email
+        }
+        await data.save();
+        return res.status(200).json({
+            message:"Register sucessfully"
+        })
+
+    }
+    }
+    catch(err){
+        return res.status(500).json("internal server error");
+    }
+})
+
+//FACULTY LOGIN API
+
+app.post('/FacultyLoginData',async(req,res)=>{
+    const {facultyId,password}=req.body;
+    console.log(req.body);
+    try{
+    let userexist=await faculty_newRegisterData.findOne({facultyId});
+    console.log(userexist);
+    if(!userexist){
+        return res.status(400).json({
+            message:"User not Exist"
+        })
+    }
+    else{
+        let hashPassword=await bcrypt.compare(password,userexist.password);
+        if(!hashPassword){
+            return res.status(400).json({
+                message:"Invalid password"
+            })
+        }
+        else{
+            req.session.isAuthFaculty=true;
+            return res.status(200).json({
+                message:"login"
+            })
+        }
+    }
+} catch(err){
+    return res.status(500).json("internal server error");
+}
+})
+app.post('/FacultyForgetPasswordOtp',async(req,res)=>{
+    const {facultyId,otpgeneration} = req.body;
+    FacultyForgetOtp=otpgeneration;;
+    try{
+        let exist=await faculty_newRegisterData.findOne({facultyId});
+        if(!exist){
+            return res.status(400).json({
+                message:"User not exist",
+            });
+        }
+        else{
+            mailfun(otpgeneration,exist.email,res);
+        }
+    }
+    catch(err){
+        return res.status(500).json("Internal server error")
+    }
+})
+
+app.put('/FacultyForgetPassword',async(req,res)=>{
+    const {facultyId,otp,password} = req.body;
+    try{
+        let exist=await faculty_newRegisterData.findOne({facultyId});
+        if(!exist){
+            return res.status(400).json({
+                message:"User not exist",
+            })
+        }
+        else if(parseInt(otp)!==parseInt(FacultyForgetOtp)){
+            return res.status(400).json({
+                message:"Invalid otp"
+            })
+        }
+        else{
+            let saltRounds=12;
+            let hashPassword=await bcrypt.hash(password,12);
+            exist.password=hashPassword;
+            await exist.save();
+            return res.status(200).json({
+                message:"Password changed Sucessfully",
+            });
+        }
+    }
+    catch(err){
+        return res.status(500).json("internal server error")
+    }
+})
 
 app.listen(port,()=>{
     console.log(`server is running at http://localhost:${port}`);
