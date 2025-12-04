@@ -285,7 +285,7 @@
       <a href="/studentBonfideApplication" class="active"><i class="fa-solid fa-file-circle-plus"></i> Apply Bonafide</a>
       <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
       <a href="/studentStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-      <a href="#"><i class="fa-solid fa-qrcode"></i> QR Code</a>
+      <a href="/studentOR"><i class="fa-solid fa-qrcode"></i> QR Code</a>
        <form action="/logout" method="post">
         <button id="logout">Logout</button>
       </form>
@@ -294,7 +294,7 @@
 
   <!-- Topbar -->
   <div class="topbar">
-    <h3>Welcome, Student 👋</h3>
+    <h3 id="name"></h3>
     <div class="icons">
       <i class="fa-solid fa-bell"></i>
       <i class="fa-solid fa-user-circle"></i>
@@ -305,7 +305,9 @@
   <div class="main-content">
     <div class="maincontainer">
       <h1><i class="fa-solid fa-file-circle-plus"></i> Apply for Bonafide Certificate</h1>
-      <form>
+      <h2 id="error" style="text-align: center; color: red;"></h2>
+      <h2 id="sucess" style="text-align: center; color: green; "></h2>
+      <form id="form">
         <div class="form-row mb-3">
           <div class="form-group" style="flex: 1;">
             <label for="studentName">Full Name</label>
@@ -316,17 +318,25 @@
             <input type="text" id="rollno" placeholder="Enter your roll number" required />
           </div>
         </div>
+         <div class="form-group mb-3">
+          <label for="fatherName">Father Name</label>
+          <input type="text" id="fatherName" placeholder="Enter your father name" required />
+        </div>
 
         <div class="form-row mb-3">
           <div class="form-group" style="flex: 1;">
             <label for="department">Department</label>
             <select id="department" required>
               <option value="">Select Department</option>
-              <option>Computer Science</option>
-              <option>Information Technology</option>
-              <option>Electronics</option>
-              <option>Mechanical</option>
-              <option>Civil</option>
+               <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Civil">Civil</option>
+              <option value="Mining">Mining</option>
+              <option value="Data Science">Data Science</option>
+              <option value="AI">AI & ML</option>
             </select>
           </div>
 
@@ -334,10 +344,10 @@
             <label for="year">Year of Study</label>
             <select id="year" required>
               <option value="">Select Year</option>
-              <option>I Year</option>
-              <option>II Year</option>
-              <option>III Year</option>
-              <option>IV Year</option>
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+              <option value="IV Year">IV Year</option>
             </select>
           </div>
         </div>
@@ -346,24 +356,21 @@
           <label for="purpose">Purpose of Bonafide</label>
           <select id="purpose" required>
             <option value="">Select Purpose</option>
-            <option>Passport Application</option>
-            <option>Bank Loan</option>
-            <option>Visa Application</option>
-            <option>Scholarship</option>
-            <option>Address Proof</option>
-            <option>Other</option>
+            <option value="Passport Application">Passport Application</option>
+            <option value="Visa Application">Visa Application</option>
+            <option value="Scholarship">Scholarship</option>
+            <option value="Internship">Internship</option>
+            <option value="Address Proof">Address Proof</option>
+            <option value="Other">Other</option>
           </select>
         </div>
 
-        <div class="form-group mb-3">
+        <!-- <div class="form-group mb-3">
           <label for="reason">If 'Other', please specify</label>
           <input type="text" id="reason" placeholder="Specify your reason (optional)" />
-        </div>
+        </div> -->
 
-        <div class="form-group mb-3">
-          <label for="issuedate">Required Date</label>
-          <input type="date" id="issuedate" required />
-        </div>
+       
 
         <div class="form-actions">
           <button type="reset" class="btn btn-secondary me-2"><i class="fa-solid fa-rotate-left"></i> Reset</button>
@@ -377,6 +384,63 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
+     let dashBoardName=async()=>{
+
+      let api=await fetch('http://localhost:5000/DashBoardName');
+      let text =await api.json();
+      let name=document.getElementById("name");
+      
+      let dashName=text.name.slice(0,6);
+      let newName=dashName.toUpperCase();
+      name.innerText=`Welcome, ${newName} 👋`;
+      
+     
+    }
+    dashBoardName();
+
+    let form=document.getElementById("form");
+    form.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+
+      let studentName=document.getElementById("studentName").value;
+      let rollno=document.getElementById("rollno").value;
+      let department=document.getElementById("department").value;
+      let year=document.getElementById("year").value;
+      let purpose=document.getElementById("purpose").value;
+      let fatherName=document.getElementById("fatherName").value;
+
+      let response=await fetch('http://localhost:5000/BonfideApply',{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+        },
+        body:JSON.stringify({
+          studentName,
+          rollno,
+          department,
+          year,
+          purpose,
+          fatherName
+        })
+      })
+      let text=await response.json();
+      console.log(text);
+      if(!response.ok){
+        document.getElementById("error").innerText=text.message;
+        setTimeout(()=>{
+          document.getElementById("error").innerText=""
+        },5000);
+      }
+      else{
+        document.getElementById("sucess").innerText=text.message;
+        form.reset();
+        alert("Bonfide Applied Sucessfully");
+        setTimeout(()=>{
+           document.getElementById("sucess").innerText="";
+        },5000);
+      }
+
+    })
   </script>
 </body>
 </html>

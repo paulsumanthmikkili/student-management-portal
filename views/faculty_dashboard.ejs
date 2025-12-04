@@ -195,7 +195,19 @@
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(109, 175, 254, 0.4);
     }
-
+     #logout{
+      width: 220px;
+      height: 50px;
+      border: none;
+      border-radius: 5px;
+      background-color: #3a8dff;
+      color: #fff;
+      margin-top: 20px;
+    }
+    #logout:hover{
+      background-color: red;
+      color: #fff;
+    }
     /* Responsive */
     @media (max-width: 768px) {
       .sidebar {
@@ -219,6 +231,7 @@
         display: block;
       }
     }
+   
   </style>
 </head>
 
@@ -238,16 +251,19 @@
        <a href="/facultyDashBoard" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
         <a href="/facultyReviewProjects"><i class="fa-solid fa-diagram-project"></i> Project Review</a>
+         <a href="#"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
         <a href="/facultyBonfideApproval" ><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
         <a href="/facultyNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
         <a href="/facultyStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-        <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+         <form action="/FacultyLogout" method="post">
+         <button id="logout">Logout</button>
+         </form>
     </div>
   </div>
 
   <!-- Topbar -->
   <div class="topbar">
-    <h3>Welcome, </h3>
+    <h3 id="name"> </h3>
     <div class="icons">
       <i class="fa-solid fa-bell"></i>
       <i class="fa-solid fa-user-circle"></i>
@@ -295,6 +311,19 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
+     let dashBoardName=async()=>{
+
+      let api=await fetch('http://localhost:5000/DashBoardName');
+      let text =await api.json();
+      let name=document.getElementById("name");
+      
+      let dashName=text.name.slice(0,6);
+      let newName=dashName.toUpperCase();
+      name.innerText=`Welcome, ${newName} 👋`;
+      
+     
+    }
+    dashBoardName();
   </script>
 </body>
 </html>

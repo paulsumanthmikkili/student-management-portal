@@ -253,7 +253,7 @@
       <a href="/studentBonfideApplication"><i class="fa-solid fa-file-circle-plus"></i> Apply Bonafide</a>
       <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
       <a href="/studentStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-      <a href="#"><i class="fa-solid fa-qrcode"></i> QR Code</a>
+      <a href="/studentOR"><i class="fa-solid fa-qrcode"></i> QR Code</a>
       <form action="/logout" method="post">
         <button id="logout">Logout</button>
       </form>
@@ -262,7 +262,7 @@
 
   <!-- Topbar -->
   <div class="topbar">
-    <h3>Welcome, Student 👋</h3>
+    <h3 id="name"></h3>
     <div class="icons">
       <i class="fa-solid fa-bell"></i>
       <i class="fa-solid fa-user-circle"></i>
@@ -300,6 +300,20 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
+    let dashBoardName=async()=>{
+
+      let api=await fetch('http://localhost:5000/DashBoardName');
+      let text =await api.json();
+      let name=document.getElementById("name");
+      
+      let dashName=text.name.slice(0,6);
+      let newName=dashName.toUpperCase();
+      name.innerText=`Welcome, ${newName} 👋`;
+      
+     
+    }
+    dashBoardName();
+    
   </script>
 </body>
 </html>

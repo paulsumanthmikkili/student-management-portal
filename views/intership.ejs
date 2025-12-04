@@ -286,7 +286,7 @@
       <a href="/studentBonfideApplication"><i class="fa-solid fa-file-circle-plus"></i> Apply Bonafide</a>
       <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
       <a href="/studentStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-      <a href="#"><i class="fa-solid fa-qrcode"></i> QR Code</a>
+      <a href="/studentOR"><i class="fa-solid fa-qrcode"></i> QR Code</a>
       <form action="/logout" method="post">
         <button id="logout">Logout</button>
       </form>
@@ -295,7 +295,7 @@
 
   <!-- Topbar -->
   <div class="topbar">
-    <h3>Welcome, Student 👋</h3>
+    <h3 id="name"></h3>
     <div class="icons">
       <i class="fa-solid fa-bell"></i>
       <i class="fa-solid fa-user-circle"></i>
@@ -306,7 +306,9 @@
   <div class="main-content">
     <div class="maincontainer">
       <h1><i class="fa-solid fa-briefcase"></i> Internships</h1>
-      <form>
+      <h2 id="error" style="text-align: center; color: red;"></h2>
+      <h2 id="sucess" style="text-align: center; color: green; "></h2>
+      <form id="form">
         <div class="form-group mb-3">
           <label for="studentName">Student Name</label>
           <input type="text" id="studentName" placeholder="Enter your name" required />
@@ -322,15 +324,30 @@
           <input type="text" id="learned" placeholder="Enter skills or topics learned" required />
         </div>
 
+          <div class="form-group mb-3">
+           <label for="duration">Duration</label>
+            <select id="duration" required>
+              <option value="">Select Duration</option>
+              <option value="1 Months">1 Months</option>
+              <option value="2 Months">2 Months</option>
+              <option value="3 Months">3 Months</option>
+              <option value="4 Months">4 Months</option>
+               <option value="5 Months">5 Months</option>
+                <option value="6 Months">6 Months</option>
+            </select>
+        </div>
         <div class="form-row mb-3">
           <div class="form-group" style="flex: 1;">
             <label for="domain">Domain</label>
             <select id="domain" required>
               <option value="">Select domain</option>
-              <option>Web Development</option>
-              <option>Machine Learning</option>
-              <option>Cloud Computing</option>
-              <option>Cyber Security</option>
+              <option value="web Development">Web Development</option>
+              <option value="Machine Learning">Machine Learning</option>
+              <option value="Cloud Computing">Cloud Computing</option>
+              <option value="Cyber Security">Cyber Security</option>
+               <option value="Data Science">Data Science</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                 <option value="Mobile Development">Mobile Development</option>
             </select>
           </div>
 
@@ -338,10 +355,15 @@
             <label for="department">Department</label>
             <select id="department" required>
               <option value="">Select department</option>
-              <option>Computer Science</option>
-              <option>Information Technology</option>
-              <option>Electronics</option>
-              <option>Mechanical</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Civil">Civil</option>
+              <option value="Mining">Mining</option>
+              <option value="Data Science">Data Science</option>
+              <option value="AI">AI & ML</option>
             </select>
           </div>
         </div>
@@ -349,10 +371,10 @@
         <div class="form-row mb-3">
           <div class="form-group" style="flex: 1;">
             <label for="projectType">Internship Type</label>
-            <select id="projectType" required>
+            <select id="internshipType" required>
               <option value="">Select type</option>
-              <option>Online</option>
-              <option>Offline</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
             </select>
           </div>
 
@@ -360,12 +382,13 @@
             <label for="year">Year</label>
             <select id="year" required>
               <option value="">Select year</option>
-              <option>2023</option>
-              <option>2024</option>
-              <option>2025</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
             </select>
           </div>
         </div>
+
 
         <div class="form-actions">
           <button type="reset" class="btn btn-secondary me-2"><i class="fa-solid fa-rotate-left"></i> Reset</button>
@@ -379,6 +402,67 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
+     let dashBoardName=async()=>{
+
+      let api=await fetch('http://localhost:5000/DashBoardName');
+      let text =await api.json();
+      let name=document.getElementById("name");
+      
+      let dashName=text.name.slice(0,6);
+      let newName=dashName.toUpperCase();
+      name.innerText=`Welcome, ${newName} 👋`;
+      
+      let 
+    }
+    dashBoardName();
+
+    let form=document.getElementById("form");
+
+    form.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+
+      let studentName=document.getElementById("studentName").value;
+      let institution=document.getElementById("institution").value;
+      let learned=document.getElementById("learned").value;
+      let duration=document.getElementById("duration").value;
+      let domain=document.getElementById("domain").value;
+      let department=document.getElementById("department").value;
+      let internshipType=document.getElementById("internshipType").value;
+      let year=document.getElementById("year").value;
+
+      let response=await fetch('http://localhost:5000/UploadInternship',{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+        },
+        body:JSON.stringify({
+          studentName,
+          institution,
+          learned,
+          duration,
+          domain,
+          department,
+          internshipType,
+          year
+        })
+      })
+      let text=await response.json();
+      if(!response.ok){
+        document.getElementById("error").innerText=text.message;
+        setTimeout(()=>{
+          document.getElementById("error").innerText="";
+        },5000);
+      }
+      else{
+        document.getElementById("sucess").innerText=text.message;
+        form.reset();
+        alert("Internship Upload Sucessfully")
+        setTimeout(()=>{
+          document.getElementById("sucess").innerText="";
+        },5000)
+      }
+    })
+   
   </script>
 </body>
 </html>

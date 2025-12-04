@@ -275,7 +275,7 @@
       <a href="/studentBonfideApplication"><i class="fa-solid fa-file-circle-plus"></i> Apply Bonafide</a>
       <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
       <a href="/studentStatus" class="active"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-      <a href="#"><i class="fa-solid fa-qrcode"></i> QR Code</a>
+      <a href="/studentOR"><i class="fa-solid fa-qrcode"></i> QR Code</a>
       <form action="/logout" method="post">
         <button id="logout">Logout</button>
       </form>
@@ -284,7 +284,7 @@
 
   <!-- Topbar -->
   <div class="topbar">
-    <h3>Welcome, Student 👋</h3>
+    <h3 id="name"></h3>
     <div class="icons">
       <i class="fa-solid fa-bell"></i>
       <i class="fa-solid fa-user-circle"></i>
@@ -297,44 +297,25 @@
       <h1><i class="fa-solid fa-circle-info"></i> Application Status</h1>
       <div class="table-responsive">
         <table class="table table-hover">
-          <thead>
+          <thead >
             <tr>
-              <th>Application ID</th>
+              <th>Application | ProjectTitle</th>
               <th>Type</th>
-              <th>Submitted On</th>
+              <th>Submitted Date</th>
+              <th>Approved Date</th>
               <th>Status</th>
-              <th>Remarks</th>
+              <th>Approved By</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>#BNF1024</td>
-              <td>Bonafide</td>
-              <td>2025-10-20</td>
-              <td><span class="badge approved">Approved</span></td>
-              <td>Ready for collection</td>
-            </tr>
-            <tr>
-              <td>#NCC2031</td>
-              <td>NCC Application</td>
-              <td>2025-10-18</td>
-              <td><span class="badge.pending">Pending</span></td>
-              <td>Under review</td>
-            </tr>
-            <tr>
-              <td>#INT1456</td>
-              <td>Internship</td>
-              <td>2025-10-15</td>
-              <td><span class="badge.rejected">Rejected</span></td>
-              <td>Incomplete documents</td>
-            </tr>
-            <tr>
+          <tbody id="tbody">
+            <!-- <tr>
               <td>#PRJ2398</td>
               <td>Project Upload</td>
               <td>2025-10-10</td>
               <td><span class="badge.approved">Approved</span></td>
               <td>Verified by faculty</td>
-            </tr>
+              <td>5</td>
+            </tr> -->
           </tbody>
         </table>
       </div>
@@ -345,6 +326,82 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
+     let dashBoardName=async()=>{
+
+      let api=await fetch('http://localhost:5000/DashBoardName');
+      let text =await api.json();
+      let name=document.getElementById("name");
+      
+      let dashName=text.name.slice(0,6);
+      let newName=dashName.toUpperCase();
+      name.innerText=`Welcome, ${newName} 👋`;
+      
+     
+    }
+    dashBoardName();
+    
+   let api = async () => {
+  let tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+
+  let response = await fetch('http://localhost:5000/ApplicationStatus');
+  let text = await response.json();
+ 
+
+   for (let val of text.project) {
+    let tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${val.projectTitle}</td>
+      <td>${val.ApplicationType}</td>
+      <td>${val.SumbitDate.split("T")[0]}</td>
+      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
+      <td><span class="badge.approved">${val.Status}</span></td>
+      <td>${val.ApprovedBy}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+   for (let val of text.Internship) {
+    let tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${val.studentName}</td>
+      <td>${val.ApplicationType}</td>
+      <td>${val.SumbitDate.split("T")[0]}</td>
+      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
+      <td>${val.Status}</td>
+      <td>${val.ApprovedBy}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+  for (let val of text.bonfide) {
+    let tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${val.studentName}</td>
+      <td>${val.ApplicationType}</td>
+      <td>${val.SumbitDate.split("T")[0]}</td>
+      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
+      <td>${val.Status}</td>
+      <td>${val.ApprovedBy}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+  for (let val of text.nccApplication) {
+    let tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${val.studentName}</td>
+      <td>${val.ApplicationType}</td>
+      <td>${val.SumbitDate.split("T")[0]}</td>
+      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
+      <td>${val.Status}</td>
+      <td>${val.ApprovedBy}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+};
+
+api();
+
+
   </script>
 </body>
 </html>

@@ -216,6 +216,19 @@
         cursor: pointer;
         box-shadow: 0 4px 10px rgba(109, 175, 254, 0.4);
       }
+       #logout{
+      width: 220px;
+      height: 50px;
+      border: none;
+      border-radius: 5px;
+      background-color: #3a8dff;
+      color: #fff;
+      margin-top: 20px;
+    }
+    #logout:hover{
+      background-color: red;
+      color: #fff;
+    }
 
       @media (max-width: 768px) {
         .toggle-btn {
@@ -240,10 +253,14 @@
         <a href="/facultyDashBoard"><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
         <a href="/facultyReviewProjects"><i class="fa-solid fa-diagram-project"></i> Project Review</a>
+         <a href="#"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
         <a href="/facultyBonfideApproval"><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
         <a href="/facultyNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
         <a href="/facultyStatus" class="active"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-        <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+       
+          <form action="/FacultyLogout" method="post">
+         <button id="logout">Logout</button>
+         </form>
       </div>
     </div>
 

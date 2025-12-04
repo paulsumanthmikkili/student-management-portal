@@ -8,9 +8,10 @@ const session=require("express-session");
 const mongodbstore=require("connect-mongodb-session")(session);
 const mongoose=require("mongoose");
 const dotenv=require("dotenv");
-const {student_newRegisterData,faculty_newRegisterData}=require("./model/models");
+const {student_newRegisterData,faculty_newRegisterData,UploadProjects,UploadIntern,Bonfide,ApplicationNCCNss}=require("./model/models");
 const { message } = require("statuses");
 const nodemailer=require("nodemailer");
+const { name } = require("ejs");
 
 
 dotenv.config();
@@ -44,6 +45,9 @@ app.use(session({
     resave:false,
     saveUninitialized:false,
     store:store,
+    cookie:{
+        maxAge: 1 *60 * 60 * 1000 ,
+    },
 }));
 
 let studentCheckAuth=(req,res,next)=>{
@@ -98,6 +102,9 @@ app.get("/studentInterships",studentCheckAuth,(req,res)=>{
 app.get("/studentBonfideApplication",studentCheckAuth,(req,res)=>{
     return res.status(200).render("bonfide")
 })
+app.get('/studentOR',studentCheckAuth,(req,res)=>{
+    return res.status(200).render('student_ORCode');
+})
 app.get("/miniProject",(req,res)=>{
     return res.status(200).render("mini_Project")
 })
@@ -133,6 +140,7 @@ app.get("/facultyNccNssApplication",facultyCheckAuth,(req,res)=>{
     return res.status(200).render("faculty_ncc_nssApproval")
 })
 
+
 let SystemOtp=null;  //STUDENT REGISTER OTP
 let SystemForgetOtp=null; //STUDENT FORGET PASSWORD OTP
 let Facultyregister_Otp=null; //FACULTY REGISTER OTP
@@ -152,8 +160,8 @@ let mailfun = async (otp, mail, res) => {
   let options = {
     from: "paulsumanthmikkili@gmail.com",
     to: mail,
-    subject: "KU Student Management Portal OTP",
-    text: `Your OTP is: ${otp}`,
+    subject: "KU Student Management Portal ",
+    text: `Your One Time Password(OTP) for Register : ${otp}`,
   };
 
   transporter.sendMail(options, (err, info) => {
@@ -245,6 +253,11 @@ app.post("/StudentLoginData",async(req,res)=>{
         }
         else{
             req.session.isAuth=true;
+            req.session.person={
+                name:exist.name,
+                rollno:exist.rollno,
+                email:exist.email
+            }
           return res.status(200).json({
                 message:"login"
             })
@@ -256,6 +269,7 @@ app.post("/StudentLoginData",async(req,res)=>{
         })
     }
 })
+
 
 //student Logout
 
@@ -322,6 +336,7 @@ app.put('/StudentForgetPassword',async(req,res)=>{
     }
 })
 
+
 //FACULTY REGISTER OTP
 app.post('/FacultyRegisterOtp',(req,res)=>{
     const{otpgeneartion,email}=req.body;
@@ -372,10 +387,8 @@ app.post('/FacultyAddData',async(req,res)=>{
 
 app.post('/FacultyLoginData',async(req,res)=>{
     const {facultyId,password}=req.body;
-    console.log(req.body);
     try{
     let userexist=await faculty_newRegisterData.findOne({facultyId});
-    console.log(userexist);
     if(!userexist){
         return res.status(400).json({
             message:"User not Exist"
@@ -390,6 +403,11 @@ app.post('/FacultyLoginData',async(req,res)=>{
         }
         else{
             req.session.isAuthFaculty=true;
+            req.session.person={
+                name:userexist.name,
+                facultyId:userexist.facultyId,
+                email:userexist.email
+            }
             return res.status(200).json({
                 message:"login"
             })
@@ -447,6 +465,153 @@ app.put('/FacultyForgetPassword',async(req,res)=>{
     }
 })
 
+app.post('/FacultyLogout',(req,res)=>{
+    req.session.destroy((err)=>{
+        if(err) throw err;
+        else{
+            res.redirect('/facultyLogin')
+        }
+    })
+})
+app.get('/DashBoardName',(req,res)=>{
+    return res.status(200).json(req.session.person);
+})
+app.post('/UploadProjects',async(req,res)=>{
+    const {projectTitle,projectId,guideDetails,teamMembers,domain,department,projectType,year,abstract} =req.body;
+    try{
+        let data=new UploadProjects({
+            projectTitle,
+            projectId,
+            guideDetails,
+            teamMembers,
+            domain,
+            department,
+            projectType,
+            year,
+            abstract,
+            Status:"Pending",
+            ApprovedDate:"Pending",
+            createdby:req.session.person.rollno,
+             ApprovedBy:"Pending",
+        })
+        await data.save();
+        return res.status(200).json({
+            message:"Project Submited Sucessfully"
+        })
+
+    }
+    catch(err){
+        return res.status(500).json("Internal server error")
+    }
+})
+
+app.post('/UploadInternship',async(req,res)=>{
+    const {studentName,institution,learned,duration,domain,department,internshipType,year} = req.body;
+    try{
+        let data=new UploadIntern({
+            studentName,
+            institution,
+            learned,
+            duration,
+            domain,
+            department,
+            internshipType,
+            year,
+            createdby:req.session.person.rollno,
+             Status:"Pending",
+            ApprovedDate:"Pending",
+             ApprovedBy:"Pending",
+        })
+        await data.save();
+        return res.status(200).json({
+            message:"Internship Upload Sucessfully"
+        })
+
+    }
+    catch(err){
+        return res.status(500).json("Internal server error")
+    }
+})
+
+app.post('/BonfideApply',async(req,res)=>{
+    const {studentName , rollno, department,year, purpose,fatherName} = req.body;
+    try{
+        let data=new Bonfide({
+            studentName,
+            rollno,
+            department,
+            year,
+            purpose,
+            fatherName,
+            createdby:req.session.person.rollno,
+             Status:"Pending",
+            ApprovedDate:"Pending",
+             ApprovedBy:"Pending",
+        })
+        await data.save();
+        return res.status(200).json({
+            message:"Bonfide Applied Sucessfully",
+        })
+    }
+    catch(err){
+        return res.status(500).json("Internal server error")
+    }
+})
+app.post('/NCC_NSS_Application',async(req,res)=>{
+    const{studentName,rollno,department,program,activity,duration,facultyName,achievements,contact} = req.body;
+    
+   try{
+        let data=new ApplicationNCCNss({
+            studentName,
+            rollno,
+            department,
+            program,
+            activity,
+            duration,
+            facultyName,
+            achievements,
+            contact,
+             Status:"Pending",
+            ApprovedDate:"Pending",
+            createdby:req.session.person.rollno,
+             ApprovedBy:"Pending",
+        });
+        await data.save();
+        return res.status(200).json({
+            message:"Application Submitted Sucessfully"
+        })
+  }
+    catch(err){
+        return res.status(500).json("Internal server error");
+    }
+})
+
+app.get('/ApplicationStatus',async(req,res)=>{
+
+    let project=await UploadProjects.find({createdby:req.session.person.rollno});
+    let Internship=await UploadIntern.find({createdby:req.session.person.rollno});
+    let bonfide=await Bonfide.find({createdby:req.session.person.rollno});
+    let nccApplication=await ApplicationNCCNss.find({createdby:req.session.person.rollno});
+    
+   return res.status(200).json(
+    {
+        project,
+        Internship,
+        bonfide,
+        nccApplication
+});
+})
+
+app.get('/OrCode',(req,res)=>{
+    let data=req.session.person;
+
+    let orCodeInformation={
+        name:data.name,
+        email:data.email,
+        rollno:data.rollno
+    }
+    return res.status(200).json(orCodeInformation);
+})
 app.listen(port,()=>{
     console.log(`server is running at http://localhost:${port}`);
 })
