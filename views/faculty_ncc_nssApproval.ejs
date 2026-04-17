@@ -240,13 +240,14 @@
         <i class="fa-solid fa-chalkboard-user"></i>
         <h4>Faculty Portal</h4>
       </div>
-      <div class="menu">
+    <div class="menu">
        <a href="/facultyDashBoard" ><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
         <a href="/facultyReviewProjects"><i class="fa-solid fa-diagram-project"></i> Project Review</a>
-         <a href="#"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
+         <a href="/facultyInternshipApproval"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
         <a href="/facultyBonfideApproval" ><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
         <a href="/facultyNccNssApplication" class="active"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
+        <a href="/facultyMarksManagement"><i class="fa-solid fa-graduation-cap"></i> Marks Management</a>
         <a href="/facultyStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
           <form action="/FacultyLogout" method="post">
          <button id="logout">Logout</button>
@@ -266,61 +267,120 @@
         <table>
           <thead>
             <tr>
-              <th>Student Name</th>
               <th>Roll No</th>
+              <th>Student Name</th>
               <th>Department</th>
               <th>Program</th>
-              <th>Year</th>
-              <th>Reason for Joining</th>
-              <th>Status</th>
+              <th>Activity</th>
+              <th>Duration</th>
+              <th>Faculty Name</th>
+              <th>Submission Date</th>
               <th>Remarks</th>
+              <th>Status</th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Hima Bindu</td>
-              <td>21BIO1001</td>
-              <td>Biotechnology</td>
-              <td>NSS</td>
-              <td>Final Year</td>
-              <td>Social service and leadership development</td>
-              <td>
-                <select>
-                  <option>Pending</option>
-                  <option>Approved</option>
-                  <option>Rejected</option>
-                </select>
-              </td>
-              <td><input type="text" placeholder="Add remarks..." /></td>
-              <td><button>Submit</button></td>
-            </tr>
-            <tr>
-              <td>Ravi Kumar</td>
-              <td>21CSE1023</td>
-              <td>Computer Science</td>
-              <td>NCC</td>
-              <td>3rd Year</td>
-              <td>Interested in defense and discipline training</td>
-              <td>
-                <select>
-                  <option>Pending</option>
-                  <option>Approved</option>
-                  <option>Rejected</option>
-                </select>
-              </td>
-              <td><input type="text" placeholder="Add remarks..." /></td>
-              <td><button>Submit</button></td>
-            </tr>
-          </tbody>
+     </tbody>
         </table>
       </div>
     </div>
-
-    <script>
+  </div>
+  <script>
       function toggleSidebar() {
         document.getElementById("sidebar").classList.toggle("active");
       }
+      const tbody = document.querySelector('tbody');
+      
+      const loadData = async () => {
+        try {
+          const res = await fetch('http://localhost:5000/nccNssReview');
+          if (!res.ok) throw new Error('Failed to fetch NCC/NSS applications');
+          const result = await res.json();
+          console.log(result);
+          
+          for(let key in result) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${result[key].createdby}</td>
+              <td>${result[key].studentName}</td>
+              <td>${result[key].department}</td>
+              <td>${result[key].program}</td>
+              <td>${result[key].activity}</td>
+              <td>${result[key].duration}</td>
+              <td>${result[key].facultyName}</td>
+              <td>${new Date(result[key].SumbitDate).toLocaleDateString()}</td>
+              <td><input type="text" placeholder="Enter remarks"/></td>
+              <td>  
+                <select>
+                  <option value="">Select Status</option>
+                  <option value="Approved">Approve</option>
+                  <option value="Rejected">Reject</option>
+                </select>
+              </td>
+              <td><button onclick="submitReview(this)">Submit</button></td>
+            `;
+            tbody.appendChild(tr);
+          }
+        } catch (error) {
+          console.error('Error loading NCC/NSS applications:', error);
+          tbody.innerHTML = '<tr><td colspan="11">Error loading applications. Please try again.</td></tr>';
+        }
+      };
+      
+      function submitReview(button) {
+        const row = button.closest('tr');
+        const remarksInput = row.querySelector('input[type="text"]');
+        const statusSelect = row.querySelector('select');
+        const remarks = remarksInput.value;
+        const status = statusSelect.value;
+        const rollNo = row.querySelector('td:first-child').textContent.trim();
+        
+        if (!status) {
+          alert('Please select a status');
+          return;
+        }
+        
+        // Disable the button to prevent double submission
+        button.disabled = true;
+        button.textContent = 'Submitting...';
+        
+        // Send approval to server
+        fetch('http://localhost:5000/updateNccNssStatus', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            rollNo: rollNo,
+            status: status,
+            remarks: remarks
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            alert('Review submitted successfully!');
+            row.remove(); // Remove row from table only after successful database update
+          } else {
+            alert('Error: ' + (data.message || 'Failed to update'));
+            // Re-enable button on error
+            button.disabled = false;
+            button.textContent = 'Submit';
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Error submitting review. Please try again.');
+          // Re-enable button on error
+          button.disabled = false;
+          button.textContent = 'Submit';
+        });
+      }
+      
+      loadData();
+
+    
     </script>
   </body>
 </html>

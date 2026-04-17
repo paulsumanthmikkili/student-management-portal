@@ -328,6 +328,7 @@
       <div class="filter-bar">
         <label for="year">Year:</label>
         <select id="year">
+          <option value="All">All Years</option>
           <option>2025</option>
           <option>2024</option>
           <option>2023</option>
@@ -336,130 +337,18 @@
 
         <label for="branch">Branch:</label>
         <select id="branch">
-          <option>IT</option>
-          <option>CSE</option>
-          <option>CSD</option>
-          <option>ECE</option>
-          <option>EEE</option>
-          <option>MECH</option>
-          <option>CIVIL</option>
+          <option value="All">All Branches</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Civil">Civil</option>
         </select>
       </div>
 
-      <div class="row g-4 justify-content-center ">
-        <!-- Card 1 -->
-        <div class="col-md-5 col-lg-4">
-          <div class="card project-card">
-            <div class="card-header">S.No: 1</div>
-            <div class="card-body">
-              <p><strong>Project Title:</strong> Smart Waste Management System</p>
-              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
-              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
-              <p><strong>Department:</strong> CSE</p>
-              <p><strong>Type:</strong> Major Project</p>
-              <p><strong>Year:</strong> 2025</p>
-              <p>
-                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
-                and mobile tracking for efficient management.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="col-md-5 col-lg-4">
-          <div class="card project-card">
-            <div class="card-header">S.No: 2</div>
-            <div class="card-body">
-              <p><strong>Project Title:</strong> AI-based Health Prediction</p>
-              <p><strong>Guide:</strong> Prof. S. Mahesh</p>
-              <p><strong>Team Members:</strong> Priya, Kiran, Naveen</p>
-              <p><strong>Department:</strong> IT</p>
-              <p><strong>Type:</strong> Major Project</p>
-              <p><strong>Year:</strong> 2025</p>
-              <p>
-                <strong>Abstract:</strong> A predictive model using AI and ML to detect diseases from
-                patient health data and provide preventive solutions.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-
-         <div class="col-md-5 col-lg-4">
-          <div class="card project-card">
-            <div class="card-header">S.No: 1</div>
-            <div class="card-body">
-              <p><strong>Project Title:</strong> Smart Waste Management System</p>
-              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
-              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
-              <p><strong>Department:</strong> CSE</p>
-              <p><strong>Type:</strong> Major Project</p>
-              <p><strong>Year:</strong> 2025</p>
-              <p>
-                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
-                and mobile tracking for efficient management.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
- <div class="col-md-5 col-lg-4">
-          <div class="card project-card">
-            <div class="card-header">S.No: 1</div>
-            <div class="card-body">
-              <p><strong>Project Title:</strong> Smart Waste Management System</p>
-              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
-              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
-              <p><strong>Department:</strong> CSE</p>
-              <p><strong>Type:</strong> Major Project</p>
-              <p><strong>Year:</strong> 2025</p>
-              <p>
-                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
-                and mobile tracking for efficient management.
-              </p>
-            </div>
-          </div>
-        </div>
-
-         <div class="col-md-5 col-lg-4">
-          <div class="card project-card">
-            <div class="card-header">S.No: 1</div>
-            <div class="card-body">
-              <p><strong>Project Title:</strong> Smart Waste Management System</p>
-              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
-              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
-              <p><strong>Department:</strong> CSE</p>
-              <p><strong>Type:</strong> Major Project</p>
-              <p><strong>Year:</strong> 2025</p>
-              <p>
-                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
-                and mobile tracking for efficient management.
-              </p>
-            </div>
-          </div>
-        </div>
-
-         <div class="col-md-5 col-lg-4">
-          <div class="card project-card">
-            <div class="card-header">S.No: 1</div>
-            <div class="card-body">
-              <p><strong>Project Title:</strong> Smart Waste Management System</p>
-              <p><strong>Guide:</strong> Dr. Ramesh Kumar</p>
-              <p><strong>Team Members:</strong> Anjali, Ravi, Sneha</p>
-              <p><strong>Department:</strong> CSE</p>
-              <p><strong>Type:</strong> Major Project</p>
-              <p><strong>Year:</strong> 2025</p>
-              <p>
-                <strong>Abstract:</strong> This project automates waste collection using IoT sensors
-                and mobile tracking for efficient management.
-              </p>
-            </div>
-          </div>
-        </div>
-
+      <div class="row g-4 justify-content-center " id="projectsContainer">
+        <!-- Approved projects will be loaded here dynamically -->
       </div>
     </div>
       </div>
@@ -470,5 +359,84 @@
     </div>
 
     <script src="../bootstrap.js"></script>
+    <script>
+      let allProjects = []; // Store all projects for filtering
+
+      // Load approved major projects from database
+      const loadMajorProjects = async () => {
+        try {
+          const res = await fetch('http://localhost:5000/approvedProjects?type=major');
+          const projects = await res.json();
+          allProjects = projects; // Store for filtering
+          displayProjects(projects);
+        } catch (error) {
+          console.error('Error loading projects:', error);
+          document.getElementById('projectsContainer').innerHTML = '<p style="color: red;">Error loading projects</p>';
+        }
+      };
+
+      // Display projects in the container
+      const displayProjects = (projects) => {
+        const container = document.getElementById('projectsContainer');
+        
+        if (projects.length === 0) {
+          container.innerHTML = '<p style="text-align: center; width: 100%; padding: 20px;">No projects match the selected filters.</p>';
+          return;
+        }
+
+        container.innerHTML = '';
+        projects.forEach((project, index) => {
+          const card = document.createElement('div');
+          card.className = 'col-md-5 col-lg-4';
+          card.innerHTML = `
+            <div class="card project-card">
+              <div class="card-header">S.No: ${index + 1}</div>
+              <div class="card-body">
+                <p><strong>Project Title:</strong> ${project.projectTitle}</p>
+                <p><strong>Guide:</strong> ${project.guideDetails}</p>
+                <p><strong>Team Members:</strong> ${project.teamMembers}</p>
+                <p><strong>Department:</strong> ${project.department}</p>
+                <p><strong>Type:</strong> ${project.projectType}</p>
+                <p><strong>Year:</strong> ${project.year}</p>
+                <p><strong>Abstract:</strong> ${project.abstract}</p>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      };
+
+      // Filter projects based on year and branch
+      const filterProjects = () => {
+        const selectedYear = document.getElementById('year').value;
+        const selectedBranch = document.getElementById('branch').value;
+
+        let filteredProjects = allProjects;
+
+        if (selectedYear !== 'All') {
+          filteredProjects = filteredProjects.filter(project => project.year === selectedYear);
+        }
+
+        if (selectedBranch !== 'All') {
+          filteredProjects = filteredProjects.filter(project => project.department === selectedBranch);
+        }
+
+        displayProjects(filteredProjects);
+      };
+
+      // Add event listeners for filters
+      document.addEventListener('DOMContentLoaded', () => {
+        const yearSelect = document.getElementById('year');
+        const branchSelect = document.getElementById('branch');
+        
+        if (yearSelect && branchSelect) {
+          yearSelect.addEventListener('change', filterProjects);
+          branchSelect.addEventListener('change', filterProjects);
+        }
+      });
+
+      // Load projects on page load
+      loadMajorProjects();
+    </script>
   </body>
 </html>

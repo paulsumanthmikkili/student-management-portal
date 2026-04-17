@@ -256,6 +256,7 @@
          <a href="#"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
         <a href="/facultyBonfideApproval"><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
         <a href="/facultyNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
+        <a href="/facultyMarksManagement"><i class="fa-solid fa-graduation-cap"></i> Marks Management</a>
         <a href="/facultyStatus" class="active"><i class="fa-solid fa-circle-info"></i> Application Status</a>
        
           <form action="/FacultyLogout" method="post">
@@ -276,39 +277,15 @@
         <table>
           <thead>
             <tr>
-              <th>Student Name</th>
               <th>Roll No</th>
               <th>Application Type</th>
-              <th>Submitted On</th>
+              <th>Title</th>
               <th>Status</th>
-              <th>Remarks</th>
+              <th>Date</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Hima Bindu</td>
-              <td>21BIO1001</td>
-              <td>Bonafide Certificate</td>
-              <td>2025-10-20</td>
-              <td><span class="status approved">Approved</span></td>
-              <td>Approved by faculty</td>
-            </tr>
-            <tr>
-              <td>Ravi Kumar</td>
-              <td>21BIO1023</td>
-              <td>NCC Participation</td>
-              <td>2025-10-22</td>
-              <td><span class="status pending">Pending</span></td>
-              <td>Awaiting review</td>
-            </tr>
-            <tr>
-              <td>Priya Sharma</td>
-              <td>21BIO1045</td>
-              <td>NSS Camp Approval</td>
-              <td>2025-10-23</td>
-              <td><span class="status rejected">Rejected</span></td>
-              <td>Incomplete form</td>
-            </tr>
+          <tbody id="statusTableBody">
+            <!-- Data will be populated here -->
           </tbody>
         </table>
       </div>
@@ -318,6 +295,72 @@
       function toggleSidebar() {
         document.getElementById("sidebar").classList.toggle("active");
       }
+
+      // Get status color based on status value
+      function getStatusColor(status) {
+        switch(status) {
+          case 'Approved':
+            return '#28a745';
+          case 'Rejected':
+            return '#dc3545';
+          case 'Pending':
+            return '#ffc107';
+          default:
+            return '#6daffe';
+        }
+      }
+
+      // Get application title based on type
+      function getApplicationTitle(app) {
+        switch(app.ApplicationType) {
+          case 'Projects':
+            return app.projectTitle || 'N/A';
+          case 'Internship':
+            return `${app.institution} (${app.domain})`;
+          case 'Bonafide':
+            return app.purpose || 'Bonafide Certificate';
+          case 'NccApplication':
+            return `${app.program} - ${app.activity}`;
+          default:
+            return 'N/A';
+        }
+      }
+
+      let loadApplicationStatus = async() => {
+        try {
+          let res = await fetch('http://localhost:5000/allApplicationStatus');
+          let applications = await res.json();
+          let tbody = document.getElementById('statusTableBody');
+          
+          if (applications.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="padding: 20px;">No applications found</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = '';
+          applications.forEach(app => {
+            let row = document.createElement('tr');
+            let statusBg = getStatusColor(app.Status);
+            
+            row.innerHTML = `
+              <td style="padding: 12px; border-bottom: 1px solid #eee;">${app.createdby}</td>
+              <td style="padding: 12px; border-bottom: 1px solid #eee;">${app.ApplicationType}</td>
+              <td style="padding: 12px; border-bottom: 1px solid #eee;">${getApplicationTitle(app)}</td>
+              <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                <span style="background: ${statusBg}; color: white; padding: 5px 12px; border-radius: 20px; font-weight: 600;">
+                  ${app.Status}
+                </span>
+              </td>
+              <td style="padding: 12px; border-bottom: 1px solid #eee;">${new Date(app.SumbitDate).toLocaleDateString()}</td>
+            `;
+            tbody.appendChild(row);
+          });
+        } catch (error) {
+          console.error('Error loading application status:', error);
+        }
+      }
+
+      loadApplicationStatus();
     </script>
   </body>
 </html>

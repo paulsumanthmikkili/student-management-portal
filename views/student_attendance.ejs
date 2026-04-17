@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Attendance | Student Dashboard</title>
+  <link rel="stylesheet" href="../bootstrap.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+  />
+  <style>
+    :root {
+      --light-blue: #e8f2ff;
+      --primary: #6daffe;
+      --secondary: #3a8dff;
+      --white: #ffffff;
+      --text-dark: #1b1b1b;
+      --shadow-light: rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--light-blue);
+      margin: 0;
+      padding: 0;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: var(--white);
+      position: fixed;
+      left: 0;
+      top: 0;
+      border-radius: 0 25px 25px 0;
+      box-shadow: 2px 0 15px var(--shadow-light);
+      padding: 25px 20px;
+      transition: 0.3s ease;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile i {
+      font-size: 70px;
+      color: var(--primary);
+      background: var(--light-blue);
+      border-radius: 50%;
+      padding: 20px;
+      box-shadow: inset 3px 3px 5px #d1e0ff, inset -3px -3px 5px #ffffff;
+    }
+
+    .profile h4 {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--secondary);
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 8px 0;
+      transition: 0.3s ease;
+    }
+
+    .menu a i {
+      margin-right: 15px;
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: var(--primary);
+      color: white;
+      transform: translateX(6px);
+      box-shadow: 0 5px 12px rgba(109, 175, 254, 0.4);
+    }
+
+    .menu a:hover i,
+    .menu a.active i {
+      color: white;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      left: 260px;
+      top: 0;
+      right: 0;
+      height: 70px;
+      background: var(--white);
+      box-shadow: 0 2px 10px var(--shadow-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 10;
+    }
+
+    .topbar h3 {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Content */
+    .content {
+      margin-left: 260px;
+      margin-top: 90px;
+      padding: 30px;
+    }
+
+    .dashboard-title {
+      font-weight: 600;
+      font-size: 24px;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    /* Table */
+    .table-container {
+      background: var(--white);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 5px 5px 15px #d1e0ff, -5px -5px 15px #ffffff;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f1f7ff;
+    }
+
+    .attendance-summary {
+      background: var(--white);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 5px 5px 15px #d1e0ff, -5px -5px 15px #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .summary-card {
+      background: var(--light-blue);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .summary-card h4 {
+      margin: 0 0 5px 0;
+      color: var(--secondary);
+      font-size: 16px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .attendance-percentage {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .attendance-high {
+      color: #28a745;
+    }
+
+    .attendance-medium {
+      color: #ffc107;
+    }
+
+    .attendance-low {
+      color: #dc3545;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .semester-section {
+      margin-bottom: 30px;
+    }
+
+    .semester-header {
+      background: var(--secondary);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .filter-group label {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .filter-group select {
+      padding: 8px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 120px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        left: -270px;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .topbar {
+        left: 0;
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    .toggle-btn {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: var(--primary);
+      border: none;
+      color: white;
+      border-radius: 8px;
+      padding: 10px 12px;
+      z-index: 1001;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 175, 254, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .toggle-btn {
+        display: block;
+      }
+    }
+
+    #logout{
+      width: 100%;
+      border-radius: 10px;
+      background-color: #3a8dff;
+      color: white;
+      height: 40px;
+      border: none;
+      margin-left: 5px;
+    }
+    #logout:hover{
+      background-color: red;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Toggle Button -->
+  <button class="toggle-btn" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="profile">
+      <i class="fa-solid fa-user-graduate"></i>
+      <h4>Student Portal</h4>
+    </div>
+    <div class="menu">
+      <a href="/studentDashBoard"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="/studentAttendance" class="active"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+      <a href="/studentuploadProjects"><i class="fa-solid fa-upload"></i> Upload Projects</a>
+      <a href="/studentInterships"><i class="fa-solid fa-briefcase"></i> Internship</a>
+      <a href="/studentBonfideApplication"><i class="fa-solid fa-file-circle-plus"></i> Apply Bonafide</a>
+      <a href="/studentNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS</a>
+      <a href="/studentMarks"><i class="fa-solid fa-graduation-cap"></i> My Marks</a>
+      <a href="/studentStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
+      <a href="/studentOR"><i class="fa-solid fa-qrcode"></i> QR Code</a>
+      <form action="/logout" method="post">
+        <button id="logout">Logout</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <h3>My Attendance Record</h3>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h2 class="dashboard-title">View My Attendance</h2>
+
+    <!-- Attendance Summary -->
+    <div class="attendance-summary">
+      <h3 style="color: var(--secondary); margin-bottom: 10px;">Attendance Overview</h3>
+      <div class="summary-grid" id="attendanceSummary">
+        <div class="summary-card">
+          <h4>Total Subjects</h4>
+          <p id="totalSubjects">0</p>
+        </div>
+        <div class="summary-card">
+          <h4>Overall Average</h4>
+          <p id="overallAverage" class="attendance-percentage">0%</p>
+        </div>
+        <div class="summary-card">
+          <h4>Subjects ≥ 75%</h4>
+          <p id="goodAttendance">0</p>
+        </div>
+        <div class="summary-card">
+          <h4>Subjects < 75%</h4>
+          <p id="lowAttendance">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="table-container">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="semesterFilter">Semester</label>
+          <select id="semesterFilter" onchange="loadAttendance()">
+            <option value="all">All Semesters</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="monthFilter">Month</label>
+          <select id="monthFilter" onchange="loadAttendance()">
+            <option value="all">All Months</option>
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+            <option value="May">May</option>
+            <option value="June">June</option>
+            <option value="July">July</option>
+            <option value="August">August</option>
+            <option value="September">September</option>
+            <option value="October">October</option>
+            <option value="November">November</option>
+            <option value="December">December</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="yearFilter">Year</label>
+          <select id="yearFilter" onchange="loadAttendance()">
+            <option value="all">All Years</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 style="color: var(--secondary); margin-bottom: 20px;">Detailed Attendance by Subject</h3>
+      <div id="attendanceContainer">
+        <div class="no-data">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 10px;"></i>
+          <br>Loading attendance data...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // Get attendance color class based on percentage
+    function getAttendanceClass(percentage) {
+      if (percentage >= 75) return 'attendance-high';
+      if (percentage >= 60) return 'attendance-medium';
+      return 'attendance-low';
+    }
+
+    // Load attendance data
+    async function loadAttendance() {
+      try {
+        const semester = document.getElementById('semesterFilter').value;
+        const month = document.getElementById('monthFilter').value;
+        const year = document.getElementById('yearFilter').value;
+
+        let url = '/getMyAttendance';
+        const params = [];
+        if (semester !== 'all') params.push(`semester=${semester}`);
+        if (month !== 'all') params.push(`month=${month}`);
+        if (year !== 'all') params.push(`year=${year}`);
+        if (params.length > 0) url += '?' + params.join('&');
+
+        const response = await fetch(url);
+        const attendance = await response.json();
+
+        const container = document.getElementById('attendanceContainer');
+
+        if (attendance.length === 0) {
+          container.innerHTML = '<div class="no-data">No attendance records found. Your attendance will appear here once it is recorded by faculty.</div>';
+          updateSummary(0, 0, 0, 0);
+          return;
+        }
+
+        container.innerHTML = '';
+
+        // Group by semester
+        const semesterGroups = {};
+        attendance.forEach(record => {
+          if (!semesterGroups[record.semester]) {
+            semesterGroups[record.semester] = [];
+          }
+          semesterGroups[record.semester].push(record);
+        });
+
+        let totalSubjects = 0;
+        let totalPercentage = 0;
+        let goodAttendance = 0;
+        let lowAttendance = 0;
+
+        Object.keys(semesterGroups).sort().forEach(semester => {
+          const records = semesterGroups[semester];
+          totalSubjects += records.length;
+
+          const semesterDiv = document.createElement('div');
+          semesterDiv.className = 'semester-section';
+
+          semesterDiv.innerHTML = `
+            <div class="semester-header">
+              Semester ${semester} - ${records[0].branch} (${records[0].year})
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject Name</th>
+                  <th>Subject Code</th>
+                  <th>Month</th>
+                  <th>Year</th>
+                  <th>Classes Attended</th>
+                  <th>Total Classes</th>
+                  <th>Attendance %</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${records.map(record => {
+                  const percentage = record.attendancePercentage;
+                  totalPercentage += percentage;
+                  if (percentage >= 75) goodAttendance++;
+                  else lowAttendance++;
+
+                  return `
+                    <tr>
+                      <td>${record.subjectName}</td>
+                      <td>${record.subjectCode}</td>
+                      <td>${record.month}</td>
+                      <td>${record.year}</td>
+                      <td>${record.attendedClasses}</td>
+                      <td>${record.totalClasses}</td>
+                      <td><span class="attendance-percentage ${getAttendanceClass(percentage)}">${percentage.toFixed(1)}%</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+
+          container.appendChild(semesterDiv);
+        });
+
+        const overallAverage = totalSubjects > 0 ? (totalPercentage / totalSubjects).toFixed(1) : 0;
+        updateSummary(totalSubjects, overallAverage, goodAttendance, lowAttendance);
+
+      } catch (error) {
+        console.error('Error loading attendance:', error);
+        document.getElementById('attendanceContainer').innerHTML =
+          '<div class="no-data" style="color: red;"><i class="fa-solid fa-exclamation-triangle"></i> Error loading attendance data. Please try again.</div>';
+      }
+    }
+
+    function updateSummary(subjects, average, good, low) {
+      document.getElementById('totalSubjects').textContent = subjects;
+      const avgElement = document.getElementById('overallAverage');
+      avgElement.textContent = average + '%';
+      avgElement.className = `attendance-percentage ${getAttendanceClass(parseFloat(average))}`;
+      document.getElementById('goodAttendance').textContent = good;
+      document.getElementById('lowAttendance').textContent = low;
+    }
+
+    // Load attendance on page load
+    document.addEventListener('DOMContentLoaded', loadAttendance);
+  </script>
+</body>
+</html>

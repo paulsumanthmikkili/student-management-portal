@@ -210,6 +210,18 @@
     #logout:hover{
       background-color: red;
     }
+
+    /* Refresh button styles */
+    button[onclick="loadApplicationStatus()"] {
+      transition: 0.3s ease;
+    }
+
+    button[onclick="loadApplicationStatus()"]:hover {
+      background: var(--secondary) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(109, 175, 254, 0.4);
+    }
+
     @media (max-width: 768px) {
       .sidebar {
         left: -270px;
@@ -295,6 +307,11 @@
   <div class="main-content">
     <div class="maincontainer">
       <h1><i class="fa-solid fa-circle-info"></i> Application Status</h1>
+      <div style="margin-bottom: 20px; text-align: right;">
+        <button onclick="loadApplicationStatus()" style="background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+          <i class="fa-solid fa-refresh"></i> Refresh Status
+        </button>
+      </div>
       <div class="table-responsive">
         <table class="table table-hover">
           <thead >
@@ -308,14 +325,9 @@
             </tr>
           </thead>
           <tbody id="tbody">
-            <!-- <tr>
-              <td>#PRJ2398</td>
-              <td>Project Upload</td>
-              <td>2025-10-10</td>
-              <td><span class="badge.approved">Approved</span></td>
-              <td>Verified by faculty</td>
-              <td>5</td>
-            </tr> -->
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 40px;">Loading application status...</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -326,81 +338,103 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
-     let dashBoardName=async()=>{
 
-      let api=await fetch('http://localhost:5000/DashBoardName');
-      let text =await api.json();
-      let name=document.getElementById("name");
-      
-      let dashName=text.name.slice(0,6);
-      let newName=dashName.toUpperCase();
-      name.innerText=`Welcome, ${newName} 👋`;
-      
-     
+    let dashBoardName = async() => {
+      let api = await fetch('http://localhost:5000/DashBoardName');
+      let text = await api.json();
+      let name = document.getElementById("name");
+
+      let dashName = text.name.slice(0,6);
+      let newName = dashName.toUpperCase();
+      name.innerText = `Welcome, ${newName} 👋`;
     }
+
     dashBoardName();
-    
-   let api = async () => {
-  let tbody = document.getElementById("tbody");
-  tbody.innerHTML = "";
 
-  let response = await fetch('http://localhost:5000/ApplicationStatus');
-  let text = await response.json();
- 
+    // Get status color class based on status value
+    function getStatusClass(status) {
+      switch(status) {
+        case 'Approved':
+          return 'approved';
+        case 'Rejected':
+          return 'rejected';
+        case 'Pending':
+          return 'pending';
+        default:
+          return 'pending';
+      }
+    }
 
-   for (let val of text.project) {
-    let tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${val.projectTitle}</td>
-      <td>${val.ApplicationType}</td>
-      <td>${val.SumbitDate.split("T")[0]}</td>
-      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
-      <td><span class="badge.approved">${val.Status}</span></td>
-      <td>${val.ApprovedBy}</td>
-    `;
-    tbody.appendChild(tr);
-  }
-   for (let val of text.Internship) {
-    let tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${val.studentName}</td>
-      <td>${val.ApplicationType}</td>
-      <td>${val.SumbitDate.split("T")[0]}</td>
-      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
-      <td>${val.Status}</td>
-      <td>${val.ApprovedBy}</td>
-    `;
-    tbody.appendChild(tr);
-  }
-  for (let val of text.bonfide) {
-    let tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${val.studentName}</td>
-      <td>${val.ApplicationType}</td>
-      <td>${val.SumbitDate.split("T")[0]}</td>
-      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
-      <td>${val.Status}</td>
-      <td>${val.ApprovedBy}</td>
-    `;
-    tbody.appendChild(tr);
-  }
-  for (let val of text.nccApplication) {
-    let tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${val.studentName}</td>
-      <td>${val.ApplicationType}</td>
-      <td>${val.SumbitDate.split("T")[0]}</td>
-      <td>${val.ApprovedDate ? val.ApprovedDate.split("T")[0] : "-"}</td>
-      <td>${val.Status}</td>
-      <td>${val.ApprovedBy}</td>
-    `;
-    tbody.appendChild(tr);
-  }
+    // Get application title based on type
+    function getApplicationTitle(app) {
+      switch(app.ApplicationType) {
+        case 'Projects':
+          return app.projectTitle || 'N/A';
+        case 'Internship':
+          return `${app.institution || app.studentName} (${app.domain || 'N/A'})`;
+        case 'Bonafide':
+          return app.purpose || app.studentName || 'Bonafide Certificate';
+        case 'NccApplication':
+          return `${app.program || 'N/A'} - ${app.activity || 'N/A'}`;
+        default:
+          return 'N/A';
+      }
+    }
 
-};
+    let loadApplicationStatus = async() => {
+      try {
+        // Show loading state
+        let tbody = document.getElementById('tbody');
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading application status...</td></tr>';
 
-api();
+        let res = await fetch('http://localhost:5000/ApplicationStatus');
+        let data = await res.json();
 
+        // Combine all applications into a single array
+        let allApplications = [
+          ...data.project.map(app => ({ ...app, ApplicationType: 'Projects' })),
+          ...data.Internship.map(app => ({ ...app, ApplicationType: 'Internship' })),
+          ...data.bonfide.map(app => ({ ...app, ApplicationType: 'Bonafide' })),
+          ...data.nccApplication.map(app => ({ ...app, ApplicationType: 'NccApplication' }))
+        ];
+
+        // Sort by submission date (most recent first)
+        allApplications.sort((a, b) => new Date(b.SumbitDate) - new Date(a.SumbitDate));
+
+        if (allApplications.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #666;">No applications found</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = '';
+        allApplications.forEach(app => {
+          let statusClass = getStatusClass(app.Status);
+          let approvedDate = app.ApprovedDate ? new Date(app.ApprovedDate).toLocaleDateString() : '-';
+          let approvedBy = app.ApprovedBy || '-';
+
+          let row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${getApplicationTitle(app)}</td>
+            <td>${app.ApplicationType}</td>
+            <td>${new Date(app.SumbitDate).toLocaleDateString()}</td>
+            <td>${approvedDate}</td>
+            <td><span class="badge ${statusClass}">${app.Status}</span></td>
+            <td>${approvedBy}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (error) {
+        console.error('Error loading application status:', error);
+        document.getElementById('tbody').innerHTML =
+          '<tr><td colspan="6" style="text-align: center; padding: 40px; color: red;"><i class="fa-solid fa-exclamation-triangle"></i> Error loading application status. Please try again.</td></tr>';
+      }
+    }
+
+    // Load status on page load
+    loadApplicationStatus();
+
+    // Auto-refresh every 30 seconds
+    setInterval(loadApplicationStatus, 30000);
 
   </script>
 </body>

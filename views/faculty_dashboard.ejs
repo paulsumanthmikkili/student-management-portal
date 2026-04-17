@@ -251,9 +251,10 @@
        <a href="/facultyDashBoard" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
         <a href="/facultyReviewProjects"><i class="fa-solid fa-diagram-project"></i> Project Review</a>
-         <a href="#"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
+         <a href="/facultyInternshipApproval"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
         <a href="/facultyBonfideApproval" ><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
         <a href="/facultyNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
+        <a href="/facultyMarksManagement"><i class="fa-solid fa-graduation-cap"></i> Marks Management</a>
         <a href="/facultyStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
          <form action="/FacultyLogout" method="post">
          <button id="logout">Logout</button>
@@ -275,34 +276,29 @@
     <h2 class="dashboard-title">Faculty Dashboard Overview</h2>
     <div class="dashboard-cards">
       <div class="card-box">
-        <i class="fa-solid fa-calendar-check"></i>
-        <h5>Attendance</h5>
-        <p>Manage student attendance records</p>
-      </div>
-      <div class="card-box">
-        <i class="fa-solid fa-upload"></i>
-        <h5>Upload Marks</h5>
-        <p>Upload and view student marks</p>
-      </div>
-      <div class="card-box">
         <i class="fa-solid fa-diagram-project"></i>
-        <h5>Project Review</h5>
-        <p>Evaluate and grade student projects</p>
+        <h5>Pending Projects</h5>
+        <p id="projects-count">0</p>
+      </div>
+      <div class="card-box">
+        <i class="fa-solid fa-briefcase"></i>
+        <h5>Pending Internships</h5>
+        <p id="internships-count">0</p>
       </div>
       <div class="card-box">
         <i class="fa-solid fa-file-circle-check"></i>
-        <h5>Bonafide Approvals</h5>
-        <p>Review student bonafide requests</p>
+        <h5>Pending Bonafides</h5>
+        <p id="bonafides-count">0</p>
       </div>
       <div class="card-box">
         <i class="fa-solid fa-users"></i>
-        <h5>NCC/NSS Applications</h5>
-        <p>Approve student NCC & NSS forms</p>
+        <h5>Pending NCC/NSS</h5>
+        <p id="ncc-count">0</p>
       </div>
-      <div class="card-box">
-        <i class="fa-solid fa-circle-info"></i>
-        <h5>Application Status</h5>
-        <p>Track all pending or approved forms</p>
+      <div class="card-box" onclick="window.location.href='/facultyMarksManagement'">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h5>Marks Management</h5>
+        <p>Upload Mid 1 & Mid 2 Marks</p>
       </div>
     </div>
   </div>
@@ -311,19 +307,38 @@
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("active");
     }
-     let dashBoardName=async()=>{
 
-      let api=await fetch('http://localhost:5000/DashBoardName');
-      let text =await api.json();
-      let name=document.getElementById("name");
+    let dashBoardName = async() => {
+      let api = await fetch('http://localhost:5000/DashBoardName');
+      let text = await api.json();
+      let name = document.getElementById("name");
       
-      let dashName=text.name.slice(0,6);
-      let newName=dashName.toUpperCase();
-      name.innerText=`Welcome, ${newName} 👋`;
-      
-     
+      let dashName = text.name.slice(0,6);
+      let newName = dashName.toUpperCase();
+      name.innerText = `Welcome, ${newName} 👋`;
     }
+
     dashBoardName();
+
+    let loadApplicationCounts = async () => {
+      try {
+        let response = await fetch('http://localhost:5000/facultyApplicationCounts');
+        let counts = await response.json();
+        
+        document.getElementById('projects-count').innerText = counts.projects;
+        document.getElementById('internships-count').innerText = counts.internships;
+        document.getElementById('bonafides-count').innerText = counts.bonafides;
+        document.getElementById('ncc-count').innerText = counts.nccApps;
+      } catch (error) {
+        console.error('Error loading application counts:', error);
+      }
+    };
+
+    // Load counts on page load
+    loadApplicationCounts();
+
+    // Refresh counts every 30 seconds for live updates
+    setInterval(loadApplicationCounts, 30000);
   </script>
 </body>
 </html>

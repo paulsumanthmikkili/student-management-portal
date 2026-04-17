@@ -49,7 +49,9 @@
         background: var(--light-blue);
         border-radius: 50%;
         padding: 20px;
-        box-shadow: inset 3px 3px 5px #d1e0ff, inset -3px -3px 5px #ffffff;
+        box-shadow:
+          inset 3px 3px 5px #d1e0ff,
+          inset -3px -3px 5px #ffffff;
       }
       .profile h4 {
         margin-top: 12px;
@@ -117,7 +119,9 @@
         background: var(--white);
         border-radius: 15px;
         padding: 20px;
-        box-shadow: 5px 5px 15px #d1e0ff, -5px -5px 15px #ffffff;
+        box-shadow:
+          5px 5px 15px #d1e0ff,
+          -5px -5px 15px #ffffff;
         overflow-x: auto;
       }
       table {
@@ -164,20 +168,18 @@
       button:hover {
         background: var(--secondary);
       } /* Responsive */
-      @media (max-width: 768px) {
-        .sidebar {
-          left: -270px;
-        }
-        .sidebar.active {
-          left: 0;
-        }
-        .topbar {
-          left: 0;
-        }
-        .content {
-          margin-left: 0;
-          padding-top: 100px;
-        }
+      #logout {
+        width: 220px;
+        height: 50px;
+        border: none;
+        border-radius: 5px;
+        background-color: #3a8dff;
+        color: #fff;
+        margin-top: 20px;
+      }
+      #logout:hover {
+        background-color: red;
+        color: #fff;
       }
       .toggle-btn {
         display: none;
@@ -193,20 +195,20 @@
         cursor: pointer;
         box-shadow: 0 4px 10px rgba(109, 175, 254, 0.4);
       }
-       #logout{
-      width: 220px;
-      height: 50px;
-      border: none;
-      border-radius: 5px;
-      background-color: #3a8dff;
-      color: #fff;
-      margin-top: 20px;
-    }
-    #logout:hover{
-      background-color: red;
-      color: #fff;
-    }
       @media (max-width: 768px) {
+        .sidebar {
+          left: -270px;
+        }
+        .sidebar.active {
+          left: 0;
+        }
+        .topbar {
+          left: 0;
+        }
+        .content {
+          margin-left: 0;
+          padding-top: 100px;
+        }
         .toggle-btn {
           display: block;
         }
@@ -224,17 +226,32 @@
         <i class="fa-solid fa-chalkboard-user"></i>
         <h4>Faculty Portal</h4>
       </div>
-    <div class="menu">
-       <a href="/facultyDashBoard" ><i class="fa-solid fa-house"></i> Dashboard</a>
+      <div class="menu">
+        <a href="/facultyDashBoard"
+          ><i class="fa-solid fa-house"></i> Dashboard</a
+        >
         <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
-        <a href="/facultyReviewProjects" class="active"><i class="fa-solid fa-diagram-project"></i> Project Review</a>
-         <a href="#"><i class="fa-solid fa-briefcase"></i> Internship Approval</a>
-        <a href="/facultyBonfideApproval" ><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a>
-        <a href="/facultyNccNssApplication"><i class="fa-solid fa-users"></i> NCC & NSS Applications</a>
-        <a href="/facultyStatus"><i class="fa-solid fa-circle-info"></i> Application Status</a>
-          <form action="/FacultyLogout" method="post">
-         <button id="logout">Logout</button>
-         </form>
+        <a href="/facultyReviewProjects" class="active"
+          ><i class="fa-solid fa-diagram-project"></i> Project Review</a
+        >
+        <a href="/facultyInternshipApproval"
+          ><i class="fa-solid fa-briefcase"></i> Internship Approval</a
+        >
+        <a href="/facultyBonfideApproval"
+          ><i class="fa-solid fa-file-circle-check"></i> Bonafide Approvals</a
+        >
+        <a href="/facultyNccNssApplication"
+          ><i class="fa-solid fa-users"></i> NCC & NSS Applications</a
+        >
+        <a href="/facultyMarksManagement"
+          ><i class="fa-solid fa-graduation-cap"></i> Marks Management</a
+        >
+        <a href="/facultyStatus"
+          ><i class="fa-solid fa-circle-info"></i> Application Status</a
+        >
+        <form action="/FacultyLogout" method="post">
+          <button id="logout">Logout</button>
+        </form>
       </div>
     </div>
     <!-- Topbar -->
@@ -246,47 +263,18 @@
         <table>
           <thead>
             <tr>
-              <th>Student Name</th>
               <th>Roll No</th>
               <th>Project Title</th>
+              <th>Guide Name</th>
+              <th>Department</th>
+              <th>Abstract</th>
               <th>Submission Date</th>
-              <th>Status</th>
               <th>Remarks</th>
+              <th>Status</th>
               <th>Action</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Hima Bindu</td>
-              <td>21BIO1001</td>
-              <td>Gene Knockout Analysis in Arabidopsis</td>
-              <td>2025-10-28</td>
-              <td>
-                <select>
-                  <option>Pending</option>
-                  <option>Approved</option>
-                  <option>Rejected</option>
-                </select>
-              </td>
-              <td><input type="text" placeholder="Add remarks..." /></td>
-              <td><button>Submit</button></td>
-            </tr>
-            <tr>
-              <td>Ravi Kumar</td>
-              <td>21BIO1023</td>
-              <td>Bioinformatics in Drug Design</td>
-              <td>2025-10-29</td>
-              <td>
-                <select>
-                  <option>Pending</option>
-                  <option>Approved</option>
-                  <option>Rejected</option>
-                </select>
-              </td>
-              <td><input type="text" placeholder="Add remarks..." /></td>
-              <td><button>Submit</button></td>
-            </tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </div>
@@ -294,6 +282,94 @@
       function toggleSidebar() {
         document.getElementById("sidebar").classList.toggle("active");
       }
+      const tbody = document.querySelector("tbody");
+
+      const loadData = async () => {
+        try {
+          const res = await fetch("http://localhost:5000/projectReview");
+          if (!res.ok) throw new Error("Failed to fetch projects");
+          const result = await res.json();
+          console.log(result);
+
+          for (let key in result) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${result[key].createdby}</td>
+              <td>${result[key].projectTitle}</td>
+              <td>${result[key].guideDetails}</td>
+              <td>${result[key].department}</td>
+              <td>${result[key].abstract}</td>
+              <td>${new Date(result[key].SumbitDate).toLocaleDateString()}</td>
+              <td><input type="text" placeholder="Enter remarks"/></td>
+              <td>  
+                <select>
+                  <option value="">Select Status</option>
+                  <option value="Approved">Approve</option>
+                  <option value="Rejected">Reject</option>
+                </select>
+              </td>
+              <td><button onclick="submitReview(this)">Submit</button></td>
+            `;
+            tbody.appendChild(tr);
+          }
+        } catch (error) {
+          console.error("Error loading projects:", error);
+          tbody.innerHTML =
+            '<tr><td colspan="9">Error loading projects. Please try again.</td></tr>';
+        }
+      };
+
+      function submitReview(button) {
+        const row = button.closest("tr");
+        const remarksInput = row.querySelector('input[type="text"]');
+        const statusSelect = row.querySelector("select");
+        const remarks = remarksInput.value;
+        const status = statusSelect.value;
+        const rollNo = row.querySelector("td:first-child").textContent.trim();
+
+        if (!status) {
+          alert("Please select a status");
+          return;
+        }
+
+        // Disable the button to prevent double submission
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        // Send approval to server
+        fetch("http://localhost:5000/updateProjectStatus", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            rollNo: rollNo,
+            status: status,
+            remarks: remarks,
+          }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              alert("Review submitted successfully!");
+              row.remove(); // Remove row from table only after successful database update
+            } else {
+              alert("Error: " + (data.message || "Failed to update"));
+              // Re-enable button on error
+              button.disabled = false;
+              button.textContent = "Submit";
+            }
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            alert("Error submitting review. Please try again.");
+            // Re-enable button on error
+            button.disabled = false;
+            button.textContent = "Submit";
+          });
+      }
+
+      loadData();
     </script>
   </body>
 </html>

@@ -274,24 +274,24 @@
     <h2 class="dashboard-title">Dashboard Overview</h2>
     <div class="dashboard-cards">
       <div class="card-box">
-        <i class="fa-solid fa-calendar-check"></i>
-        <h5>Attendance</h5>
-        <p>92% Present</p>
+        <i class="fa-solid fa-clock"></i>
+        <h5>Pending Applications</h5>
+        <p id="pending-count">0</p>
       </div>
       <div class="card-box">
-        <i class="fa-solid fa-upload"></i>
-        <h5>Projects Uploaded</h5>
-        <p>5 Completed</p>
+        <i class="fa-solid fa-check-circle"></i>
+        <h5>Approved Applications</h5>
+        <p id="approved-count">0</p>
       </div>
       <div class="card-box">
-        <i class="fa-solid fa-file"></i>
-        <h5>Bonafide Applications</h5>
-        <p>2 Pending</p>
+        <i class="fa-solid fa-times-circle"></i>
+        <h5>Rejected Applications</h5>
+        <p id="rejected-count">0</p>
       </div>
       <div class="card-box">
-        <i class="fa-solid fa-award"></i>
-        <h5>Certificates</h5>
-        <p>3 Achieved</p>
+        <i class="fa-solid fa-list"></i>
+        <h5>Total Applications</h5>
+        <p id="total-count">0</p>
       </div>
     </div>
   </div>
@@ -313,6 +313,26 @@
      
     }
     dashBoardName();
+
+    let loadApplicationCounts = async () => {
+      try {
+        let response = await fetch('http://localhost:5000/applicationCounts');
+        let counts = await response.json();
+        
+        document.getElementById('pending-count').innerText = counts.pending;
+        document.getElementById('approved-count').innerText = counts.approved;
+        document.getElementById('rejected-count').innerText = counts.rejected;
+        document.getElementById('total-count').innerText = counts.total;
+      } catch (error) {
+        console.error('Error loading application counts:', error);
+      }
+    };
+
+    // Load counts on page load
+    loadApplicationCounts();
+
+    // Refresh counts every 30 seconds for live updates
+    setInterval(loadApplicationCounts, 30000);
     
   </script>
 </body>
